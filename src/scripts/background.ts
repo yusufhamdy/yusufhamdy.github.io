@@ -98,19 +98,27 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
   const shader = gl.createShader(type)!;
   gl.shaderSource(shader, src);
   gl.compileShader(shader);
-  return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null;
+  return shader;
 }
 
-export function initBackground({ canvas, rtl }: BackgroundOptions): boolean {
+async function waitForProgram(gl: WebGLRenderingContext, program: WebGLProgram) {
+  const ext = gl.getExtension('KHR_parallel_shader_compile');
+  if (!ext) return;
+  while (!gl.getProgramParameter(program, ext.COMPLETION_STATUS_KHR)) {
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+  }
+}
+
+export async function initBackground({ canvas, rtl }: BackgroundOptions): Promise<boolean> {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
   if (!gl) return false;
   const vs = compile(gl, gl.VERTEX_SHADER, VERT);
   const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-  if (!vs || !fs) return false;
   const program = gl.createProgram()!;
   gl.attachShader(program, vs);
   gl.attachShader(program, fs);
   gl.linkProgram(program);
+  await waitForProgram(gl, program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
   gl.useProgram(program);
 

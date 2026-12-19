@@ -65,8 +65,8 @@
   whenIdle(() => {
     root.querySelector<HTMLElement>('.grain-dark')!.style.backgroundImage = noiseUrl(false);
   });
-  whenIdle(() => {
-    const ok = initBackground({ canvas, rtl: document.documentElement.dir === 'rtl' });
+  whenIdle(async () => {
+    const ok = await initBackground({ canvas, rtl: document.documentElement.dir === 'rtl' });
     if (ok) {
       root.dataset.ready = 'true';
     } else {
