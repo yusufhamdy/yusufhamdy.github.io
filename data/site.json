@@ -1,244 +1,155 @@
 {
   "asOf": "2026-12-18",
-  "owner": {
-    "name_ar": "يوسف حمدي",
-    "name_en": "Yusuf Hamdy"
-  },
+  "owner": { "name_ar": "يوسف حمدي", "name_en": "Yusuf Hamdy" },
   "positioning": {
     "ar": "بعمل المنتج، وبعمل المحتوى اللي بيشد الناس ليه.",
     "en": "I make the product — and the content that pulls people to it."
   },
   "nav": [
-    {
-      "label_ar": "الشغل",
-      "label_en": "Work",
-      "href": "ghareeb"
-    },
-    {
-      "label_ar": "عني",
-      "label_en": "About",
-      "href": "skills"
-    },
-    {
-      "label_ar": "كلّمني",
-      "label_en": "Contact",
-      "href": "contact"
-    }
+    { "label_ar": "الشغل", "label_en": "Work", "href": "ghareeb" },
+    { "label_ar": "عني", "label_en": "About", "href": "about" },
+    { "label_ar": "كلّمني", "label_en": "Contact", "href": "contact" }
   ],
   "accounts": [
-    {
-      "platform": "TikTok",
-      "metric_ar": "متابع",
-      "metric_en": "followers",
-      "value": "15.1K",
-      "asOf": "2026-12-18"
-    },
-    {
-      "platform": "TikTok",
-      "metric_ar": "إعجاب",
-      "metric_en": "likes",
-      "value": "206.5K",
-      "asOf": "2026-12-18"
-    },
-    {
-      "platform": "Instagram",
-      "metric_ar": "متابع",
-      "metric_en": "followers",
-      "value": "4,777",
-      "asOf": "2026-12-18"
-    },
-    {
-      "platform": "YouTube",
-      "metric_ar": "مشترك",
-      "metric_en": "subscribers",
-      "value": "2.32K",
-      "asOf": "2026-12-18"
-    }
+    { "platform": "TikTok", "metric_ar": "متابع", "metric_en": "followers", "value": "15.1K", "asOf": "2026-12-18" },
+    { "platform": "TikTok", "metric_ar": "إعجاب", "metric_en": "likes", "value": "206.5K", "asOf": "2026-12-18" },
+    { "platform": "Instagram", "metric_ar": "متابع", "metric_en": "followers", "value": "4,777", "asOf": "2026-12-18" },
+    { "platform": "YouTube", "metric_ar": "مشترك", "metric_en": "subscribers", "value": "2.32K", "asOf": "2026-12-18" }
   ],
   "sections": {
     "hero": {
+      "eyebrow_ar": "صانع محتوى · Video Editor · Front-End Developer",
+      "eyebrow_en": "Content Creator · Video Editor · Front-End Developer",
       "title_ar": "بعمل المنتج، وبعمل المحتوى اللي بيشد الناس ليه.",
       "title_en": "I make the product — and the content that pulls people to it.",
-      "intro_ar": "بنيت موقع غريب القرآن بنفسي، وكتبت وصورت ومنتجت كل فيديو في تحدي غريب عم.",
-      "intro_en": "I built the Ghareeb Al-Quran website myself, and I wrote, filmed and edited every video in the Ghareeb Amma challenge.",
-      "achievements": [],
-      "eyebrow_ar": "صانع محتوى · Front-end developer",
-      "eyebrow_en": "Content creator · Front-end developer",
+      "intro_ar": "بكتب وبصوّر وبمنتج محتوى، وببني المواقع اللي المحتوى ده بيودّي عليها.",
+      "intro_en": "I write, film and edit content — and build the websites it leads to.",
       "stats": [
-        {
-          "value": "1.19M",
-          "label_ar": "مشاهدة في 20 يوم",
-          "label_en": "views in 20 days",
-          "asOf": "2026-12-18"
-        },
-        {
-          "value": "705.9K",
-          "label_ar": "مشاهدة يوم الماعون",
-          "label_en": "views on the Al-Ma'un day",
-          "asOf": "2026-12-18"
-        },
-        {
-          "value": "15.1K",
-          "label_ar": "متابع تيك توك",
-          "label_en": "TikTok followers",
-          "asOf": "2026-12-18"
-        }
-      ]
+        { "value": "+22K", "label_ar": "متابع", "label_en": "followers", "asOf": "2026-12-18" },
+        { "value": "+1.19M", "label_ar": "مشاهدة لسلسلة واحدة", "label_en": "views on one series", "asOf": "2026-12-18" },
+        { "value": "5", "label_ar": "مواقع", "label_en": "websites", "asOf": "2026-12-18" }
+      ],
+      "achievements": []
+    },
+    "about": {
+      "number": "01",
+      "title_ar": "عني",
+      "title_en": "About",
+      "text_ar": "اسمي يوسف حمدي. بعمل محتوى عن القرآن بالعامية، وبكتب وبصوّر وبمنتج كل حاجة بنفسي. وكمان Front-End Developer، ببني المواقع اللي الفيديوهات دي بتودّي عليها، والاتنين بيكبّروا بعض.",
+      "text_en": "I'm Yusuf Hamdy. I make content about the Quran in everyday Egyptian Arabic, and I write, film and edit all of it myself. I'm also a Front-End Developer: I build the websites these videos lead to, and each one grows the other.",
+      "columns": [
+        { "title_ar": "محتوى", "title_en": "Content", "text_ar": "فكرة، وسكريبت، وتصوير، وVideo Editing، وMotion.", "text_en": "Ideas, scripts, filming, video editing and motion." },
+        { "title_ar": "Front-End", "title_en": "Front-End", "text_ar": "مواقع بـ React، سريعة، وشغالة كويس على الموبايل.", "text_en": "Fast websites built with React that work well on mobile." },
+        { "title_ar": "منتج", "title_en": "Product", "text_ar": "من الفكرة لحد ما الناس تستخدمه فعلًا.", "text_en": "From the idea to the moment people actually use it." },
+        { "title_ar": "AI", "title_en": "AI", "text_ar": "بستخدم أدوات الـ AI في شغلي، زي Claude وClaude Code وAdobe Enhance Speech وWhisper.", "text_en": "I use AI tools in my work, like Claude, Claude Code, Adobe Enhance Speech and Whisper." }
+      ],
+      "achievements": []
     },
     "ghareeb": {
-      "title_ar": "غريب عمّة",
-      "title_en": "Ghareeb Amma",
-      "intro_ar": "بنيت ghareebalquran.com بنفسي، وكتبت وصوّرت ووندرت وحرّكت كل فيديوهات التحدي. كل فيديو مربوط بصفحة الكلمة على الموقع.",
-      "intro_en": "I built ghareebalquran.com myself, and I wrote, filmed, edited and animated every challenge video. Each video links to its word page on the site.",
+      "number": "02",
+      "title_ar": "غريب القرآن · المشروع الأساسي",
+      "title_en": "Ghareeb Al-Quran · Main project",
+      "heading_ar": "موقع وسلسلة، معمولين لبعض",
+      "heading_en": "A website and a series, made for each other",
+      "text_ar": "بنيت موقع غريب القرآن لمعاني كلمات جزء عم، وعملت عليه تحدي 30 يوم. كل فيديو بيشرح كلمات اليوم وبيودّي على صفحتها في الموقع.",
+      "text_en": "I built Ghareeb Al-Quran, a website for the meanings of Juz' Amma words, and ran a 30-day challenge on it. Each video explains the day's words and links to their page on the site.",
+      "tags_ar": ["كتابة", "تصوير", "مونتاج", "Motion", "تطوير الموقع"],
+      "tags_en": ["Writing", "Filming", "Editing", "Motion", "Web development"],
+      "numbers": [
+        { "value": "+1.19M", "label_ar": "مشاهدة في 20 يوم", "label_en": "views in 20 days", "asOf": "2026-12-18" },
+        { "value": "712K", "label_ar": "أعلى فيديو", "label_en": "top video", "asOf": "2026-12-18" },
+        { "value": "73", "label_ar": "كلمة في 28 سورة", "label_en": "words across 28 surahs", "asOf": "2026-12-18" }
+      ],
+      "link_label_ar": "شوف المشروع ←",
+      "link_label_en": "See the project →",
       "site": "https://ghareebalquran.com",
+      "image": "/media/ghareeb-desktop.jpg",
+      "image_mobile": "/media/ghareeb-mobile.jpg",
       "challenge": {
         "days": "1-20",
         "asOf": "2026-12-18",
-        "views": {
-          "tiktok": "1.10M",
-          "instagram": "43K",
-          "youtube": "40K",
-          "total": "1.19M"
-        }
+        "views": { "tiktok": "1.10M", "instagram": "43K", "youtube": "40K", "total": "1.19M" }
       },
       "achievements": [
-        {
-          "title_ar": "اليوم 4 «الماعون»",
-          "title_en": "Day 4 «الماعون»",
-          "value": "TikTok 705.9K · Instagram 4,254 · YouTube 2.4K",
-          "date": "2026-12-18",
-          "link": "",
-          "image": ""
-        },
-        {
-          "title_ar": "اليوم 7 «همزة لمزة»",
-          "title_en": "Day 7 «همزة لمزة»",
-          "value": "TikTok 117.9K · Instagram 2,781 · YouTube 1.6K",
-          "date": "2026-12-18",
-          "link": "",
-          "image": ""
-        },
-        {
-          "title_ar": "اليوم 16 «دساها»",
-          "title_en": "Day 16 «دساها»",
-          "value": "TikTok 114.5K · Instagram 2,341 · YouTube 2.2K",
-          "date": "2026-12-18",
-          "link": "",
-          "image": ""
-        }
+        { "title_ar": "اليوم 4", "title_en": "Day 4", "image": "/media/reel-day04.jpg", "alt_ar": "لقطة من فيديو اليوم 4", "alt_en": "Frame from the Day 4 video", "date": "2026-12-18", "link": "" },
+        { "title_ar": "اليوم 7", "title_en": "Day 7", "image": "/media/reel-day07.jpg", "alt_ar": "لقطة من فيديو اليوم 7", "alt_en": "Frame from the Day 7 video", "date": "2026-12-18", "link": "" },
+        { "title_ar": "اليوم 16", "title_en": "Day 16", "image": "/media/reel-day16.jpg", "alt_ar": "لقطة من فيديو اليوم 16", "alt_en": "Frame from the Day 16 video", "date": "2026-12-18", "link": "" }
       ]
     },
-    "hifz": {
-      "title_ar": "الحفظ",
-      "title_en": "Memorization",
-      "intro_ar": "",
-      "intro_en": "",
+    "content": {
+      "number": "03",
+      "title_ar": "المحتوى",
+      "title_en": "Content",
+      "note_ar": "الأرقام مجموع المشاهدات على كل المنصات · لحد ديسمبر 2026",
+      "note_en": "Numbers are total views across all platforms · as of December 2026",
+      "achievements": [
+        { "title_ar": "الماعون", "title_en": "Al-Ma'un", "total": "712K", "platforms": "TikTok 705.9K · Instagram 4,254 · YouTube 2.4K", "image": "/media/reel-day04.jpg", "date": "2026-12-18", "link": "" },
+        { "title_ar": "همزة لمزة", "title_en": "Humazah Lumazah", "total": "122K", "platforms": "TikTok 117.9K · Instagram 2,781 · YouTube 1.6K", "image": "/media/reel-day07.jpg", "date": "2026-12-18", "link": "" },
+        { "title_ar": "دساها", "title_en": "Dassaha", "total": "119K", "platforms": "TikTok 114.5K · Instagram 2,341 · YouTube 2.2K", "image": "/media/reel-day16.jpg", "date": "2026-12-18", "link": "" },
+        { "title_ar": "طريقة الحفظ اللي ختمت بيها", "title_en": "The method I finished the Quran with", "total": "98K", "platforms": "Instagram 98K", "image": "", "date": "2026-12-18", "link": "" },
+        { "title_ar": "5 أسرار لحفظ القرآن", "title_en": "5 secrets to memorizing the Quran", "total": "60K", "platforms": "YouTube 59,956", "image": "", "date": "2026-12-18", "link": "https://youtu.be/6kpnoiM8zgI" },
+        { "title_ar": "طريقة حفظ البينة", "title_en": "How to memorize Al-Bayyina", "total": "21K", "platforms": "TikTok 15.3K · Instagram 6,027", "image": "", "date": "2026-12-18", "link": "" }
+      ]
+    },
+    "frontend": {
+      "number": "04",
+      "title_ar": "Front-End",
+      "title_en": "Front-End",
       "achievements": [
         {
-          "title_ar": "5 أسرار لحفظ القرآن كاملًا بإتقان | تجربتي الشخصية",
-          "title_en": "5 secrets to memorizing the whole Quran with mastery | my personal experience",
-          "value": "59,956 views (YouTube)",
-          "date": "2026-12-18",
-          "link": "https://youtu.be/6kpnoiM8zgI",
-          "image": ""
+          "title_ar": "FreshCart", "title_en": "FreshCart", "featured": true,
+          "text_ar": "متجر أونلاين كامل: منتجات، وسلة، وWishlist، ودفع، وتسجيل دخول، وطلبات.",
+          "text_en": "A complete online store: products, cart, wishlist, checkout, login and orders.",
+          "tags": ["React", "Vite", "Tailwind", "API"],
+          "live": "", "code": "https://github.com/yusufhamdy/freshcart",
+          "image": "/media/freshcart-desktop.jpg", "image_mobile": "/media/freshcart-mobile.jpg"
         },
         {
-          "title_ar": "مقطع طريقة الحفظ من الفيديو الطويل (ريلز إنستجرام)",
-          "title_en": "Memorization-method clip from the long video (Instagram reel)",
-          "value": "98K views",
-          "date": "2026-12-18",
-          "link": "",
-          "image": ""
+          "title_ar": "عدسة · Adasa Blog", "title_en": "عدسة · Adasa Blog",
+          "text_ar": "مدونة تصوير بالعربي.", "text_en": "An Arabic photography blog.",
+          "tags": ["React", "React Router"],
+          "live": "https://yusufhamdy.github.io/adasa-blog/", "code": "https://github.com/yusufhamdy/adasa-blog",
+          "image": "/media/adasa-desktop.jpg", "image_mobile": "/media/adasa-mobile.jpg"
         },
         {
-          "title_ar": "طريقة حفظ البينة (بعد حلقة البينة في التحدي)",
-          "title_en": "How to memorize Al-Bayyina (after the challenge's Al-Bayyina episode)",
-          "value": "TikTok 15.3K · Instagram 6,027",
-          "date": "2026-12-18",
-          "link": "",
-          "image": ""
+          "title_ar": "مدبّر · Mudabbir", "title_en": "مدبّر · Mudabbir",
+          "text_ar": "لوحة لإدارة الفلوس بالعربي، معمولة بـ HTML وCSS بس.", "text_en": "An Arabic money-management dashboard, built with HTML and CSS only.",
+          "tags": ["HTML", "CSS", "RTL"],
+          "live": "https://yusufhamdy.github.io/mudabbir/", "code": "https://github.com/yusufhamdy/mudabbir",
+          "image": "/media/mudabbir-desktop.jpg", "image_mobile": "/media/mudabbir-mobile.jpg"
+        },
+        {
+          "title_ar": "ContactHub", "title_en": "ContactHub",
+          "text_ar": "مدير جهات اتصال: إضافة وتعديل ومسح، وبحث، ومفضلة.", "text_en": "A contact manager: add, edit, delete, search and favorites.",
+          "tags": ["JavaScript", "localStorage"],
+          "live": "https://yusufhamdy.github.io/ContactHub/", "code": "https://github.com/yusufhamdy/ContactHub",
+          "image": "/media/contacthub-desktop.jpg", "image_mobile": "/media/contacthub-mobile.jpg"
         }
       ]
-    },
-    "web": {
-      "title_ar": "مشاريع الفرونت إند",
-      "title_en": "Front-end projects",
-      "intro_ar": "دبلومة الفرونت إند من Route Academy.",
-      "intro_en": "Route Academy front-end diploma.",
-      "achievements": [
-        {
-          "title_ar": "freshcart — React، Vite، Tailwind، Route E-commerce API",
-          "title_en": "freshcart — React, Vite, Tailwind, Route E-commerce API",
-          "value": "",
-          "date": "",
-          "link": "https://freshcart-fcis3.vercel.app",
-          "image": ""
-        },
-        {
-          "title_ar": "adasa-blog — React، React Router",
-          "title_en": "adasa-blog — React, React Router",
-          "value": "",
-          "date": "",
-          "link": "https://yusufhamdy.github.io/adasa-blog/",
-          "image": ""
-        },
-        {
-          "title_ar": "mudabbir — لوحة مالية عربية RTL (HTML/CSS)",
-          "title_en": "mudabbir — Arabic RTL finance dashboard (HTML/CSS)",
-          "value": "",
-          "date": "",
-          "link": "https://yusufhamdy.github.io/mudabbir/",
-          "image": ""
-        },
-        {
-          "title_ar": "ContactHub — CRUD بـ JavaScript و localStorage",
-          "title_en": "ContactHub — vanilla JS CRUD, localStorage",
-          "value": "",
-          "date": "",
-          "link": "https://yusufhamdy.github.io/ContactHub/",
-          "image": ""
-        }
-      ]
-    },
-    "motion": {
-      "title_ar": "موشن",
-      "title_en": "Motion",
-      "intro_ar": "",
-      "intro_en": "",
-      "achievements": []
-    },
-    "design": {
-      "title_ar": "تصميم",
-      "title_en": "Design",
-      "intro_ar": "",
-      "intro_en": "",
-      "achievements": []
     },
     "skills": {
+      "number": "05",
       "title_ar": "المهارات",
       "title_en": "Skills",
-      "intro_ar": "",
-      "intro_en": "",
-      "achievements": []
-    },
-    "process": {
-      "title_ar": "طريقة الشغل",
-      "title_en": "Process",
-      "intro_ar": "",
-      "intro_en": "",
+      "groups": [
+        { "title_ar": "محتوى", "title_en": "Content", "items_ar": "كتابة سكريبت · تصوير · Video Editing · تصحيح ألوان · Motion", "items_en": "Scriptwriting · Filming · Video Editing · Color correction · Motion", "tools": "Premiere Pro · After Effects · CapCut" },
+        { "title_ar": "Front-End", "title_en": "Front-End", "items_ar": "React · JavaScript · HTML · CSS · Tailwind · API · Git", "items_en": "React · JavaScript · HTML · CSS · Tailwind · API · Git", "tools": "" },
+        { "title_ar": "منتج", "title_en": "Product", "items_ar": "UI · UX · SEO · RTL", "items_en": "UI · UX · SEO · RTL", "tools": "" },
+        { "title_ar": "AI Tools", "title_en": "AI Tools", "items_ar": "Claude · Claude Code · Adobe Enhance Speech · Whisper", "items_en": "Claude · Claude Code · Adobe Enhance Speech · Whisper", "tools": "" }
+      ],
       "achievements": []
     },
     "contact": {
-      "title_ar": "تواصل",
+      "number": "06",
+      "title_ar": "كلّمني",
       "title_en": "Contact",
-      "intro_ar": "",
-      "intro_en": "",
-      "email": "",
-      "whatsapp": "",
-      "tiktok": "",
-      "instagram": "",
-      "youtube": "",
-      "github": "https://github.com/yusufhamdy",
+      "email": "hello@yusufhamdy.com",
+      "links": [
+        { "label": "TikTok", "url": "https://www.tiktok.com/@yusuf.hamdy" },
+        { "label": "Instagram", "url": "https://instagram.com/yusuf.hamdy" },
+        { "label": "YouTube", "url": "https://youtube.com/@yusuf_hamdy" },
+        { "label": "GitHub", "url": "https://github.com/yusufhamdy" }
+      ],
       "achievements": []
     }
   }

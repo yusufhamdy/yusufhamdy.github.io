@@ -1,0 +1,21 @@
+---
+interface Props { title: string; number: string; }
+const { title, number } = Astro.props;
+---
+<header class="sec-head">
+  <h2>{title}</h2>
+  <span class="sec-num" aria-hidden="true">({number})</span>
+</header>
+
+<style>
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-block-start: 1px solid var(--line);
+    padding-block-start: var(--space-3);
+  }
+  .sec-head h2 { font-size: var(--fs-small); font-weight: 500; line-height: 1.5; color: var(--text-dim); }
+  .sec-num { font-size: var(--fs-small); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+</style>

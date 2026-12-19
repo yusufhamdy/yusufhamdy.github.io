@@ -14,14 +14,14 @@ const vec3 BG = vec3(0.02745);
 const vec3 VIOLET = vec3(0.294, 0.227, 0.541);
 const vec3 MAGENTA = vec3(0.698, 0.271, 0.478);
 const vec3 CORAL = vec3(0.851, 0.467, 0.416);
-const vec3 ORANGE = vec3(0.898, 0.627, 0.478);
+const vec3 ORANGE = vec3(0.80, 0.62, 0.55);
 const vec3 ICE = vec3(0.561, 0.702, 0.780);
-const vec3 PALE = vec3(0.941, 0.788, 0.765);
+const vec3 PALE = vec3(0.86, 0.82, 0.77);
 
 float fld(vec2 q, float A, vec2 c, vec2 r, float ang, float k) {
-  float w = 6.2831853 / 50.0 * uTime;
+  float w = 6.2831853 / 85.0 * uTime;
   c += 0.018 * vec2(sin(w + k * 1.7), cos(w + k * 2.3));
-  r *= 1.0 + 0.07 * sin(w + k * 2.1);
+  r *= 1.32 * (1.0 + 0.07 * sin(w + k * 2.1));
   vec2 d = q - vec2(c.x * A, c.y);
   float cs = cos(ang), sn = sin(ang);
   vec2 u = vec2(cs * d.x + sn * d.y, -sn * d.x + cs * d.y) / r;
@@ -49,9 +49,11 @@ void main() {
   float ra = 0.1 * uSv;
   s = vec2(cos(ra) * s.x - sin(ra) * s.y, sin(ra) * s.x + cos(ra) * s.y);
   vec2 q = (s + 0.5) * vec2(A, 1.0);
-  float w = 6.2831853 / 50.0 * uTime;
+  float w = 6.2831853 / 85.0 * uTime;
   q += 0.05 * vec2(sin(q.y * 2.6 + w + 1.0), cos(q.x * 2.2 - w));
   q += 0.025 * vec2(sin(q.y * 5.1 - w * 1.5), cos(q.x * 4.3 + w * 1.5 + 2.0));
+
+  q.y += 0.07 * uM;
 
   float body = fld(q, A, mix(vec2(0.28, 0.35), vec2(0.62, 0.10), uM), mix(vec2(0.46, 0.18), vec2(0.40, 0.14), uM), 0.38, 1.0);
   float hot = fld(q, A, mix(vec2(0.37, 0.28), vec2(0.70, 0.05), uM), mix(vec2(0.28, 0.10), vec2(0.24, 0.075), uM), 0.38, 2.0);
@@ -66,14 +68,17 @@ void main() {
 
   vec2 pd = (uv - uPtr) * vec2(A, 1.0);
   float sg = 0.1 * max(A, 1.0);
-  h += 0.55 * uBloom * exp(-0.5 * dot(pd, pd) / (sg * sg));
+  h += 0.28 * uBloom * exp(-0.5 * dot(pd, pd) / (sg * sg));
 
-  h = max(h - 0.09, 0.0) * (1.0 - 0.3 * uCool);
+  float hk = h - 0.09;
+  h = 0.5 * (hk + sqrt(hk * hk + 0.006)) * (1.0 - 0.3 * uCool);
   vec3 col = ramp(h);
   col += mix(VIOLET, ICE, 0.55) * rim * 0.30 * (1.0 - smoothstep(0.3, 0.8, h));
   col += VIOLET * glow * 0.38;
   col = mix(col, col * vec3(0.80, 0.90, 1.12), uCool);
-  col = mix(col, BG, 0.45 * smoothstep(0.2, 1.3, uSv));
+  vec3 e = col - BG;
+  e = mix(vec3(dot(e, vec3(0.299, 0.587, 0.114))), e, 0.65) * 0.75;
+  col = mix(BG + e, BG, 0.93 * smoothstep(0.02, 0.55, uSv));
   col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) / 128.0;
   gl_FragColor = vec4(col, 1.0);
 }
@@ -190,6 +195,17 @@ export function initBackground({ canvas, rtl }: BackgroundOptions): boolean {
   });
 
   if (reduced) {
+    let queued = false;
+    addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        scroll = scrollY / innerHeight;
+        draw(9);
+      });
+    }, { passive: true });
+    scroll = scrollY / innerHeight;
     draw(9);
     return true;
   }

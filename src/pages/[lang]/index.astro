@@ -2,13 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import ThermalBackground from '../../components/ThermalBackground.astro';
 import Cursor from '../../components/Cursor.astro';
+import SectionHead from '../../components/SectionHead.astro';
 import site from '../../../data/site.json';
 import { languages, pick, type Lang } from '../../lib/i18n';
 
 export const getStaticPaths = () => languages.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
-const { hero, ...rest } = site.sections;
-const sections = Object.entries(rest);
+const { hero, about, ghareeb, content, frontend, skills, contact } = site.sections;
+const [featured, ...rows] = frontend.achievements;
+const tags = lang === 'ar' ? ghareeb.tags_ar : ghareeb.tags_en;
+const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
 ---
 <Base lang={lang} title={pick(site.owner, 'name', lang)}>
   <ThermalBackground slot="background" />
@@ -30,38 +33,135 @@ const sections = Object.entries(rest);
     </div>
   </section>
 
-  {sections.map(([id, section]) => (
-    <section class="block" id={id}>
-      <div class="calm">
-        <h2>{pick(section, 'title', lang)}</h2>
-        {pick(section, 'intro', lang) && <p>{pick(section, 'intro', lang)}</p>}
-        {section.achievements.length > 0 && (
-          <ul class="achievements">
-            {section.achievements.map((item) => (
-              <li>
-                <strong>{pick(item, 'title', lang)}</strong>
-                {item.value && <span>{item.value}</span>}
-              </li>
-            ))}
-          </ul>
-        )}
+  <section class="sec" id="about">
+    <SectionHead title={pick(about, 'title', lang)} number={about.number} />
+    <p class="big" data-wordscroll>{pick(about, 'text', lang)}</p>
+    <ul class="cols">
+      {about.columns.map((col) => (
+        <li>
+          <h3>{pick(col, 'title', lang)}</h3>
+          <p>{pick(col, 'text', lang)}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sec" id="ghareeb">
+    <SectionHead title={pick(ghareeb, 'title', lang)} number={ghareeb.number} />
+    <div class="g-media">
+      <a class="g-site media" href={ghareeb.site} data-reveal>
+        <img src={ghareeb.image} width="1440" height="900" alt={lang === 'ar' ? 'صفحة موقع غريب القرآن الرئيسية' : 'The Ghareeb Al-Quran home page'} loading="lazy" decoding="async" />
+      </a>
+      <ul class="g-reels">
+        {ghareeb.achievements.map((reel) => (
+          <li data-reveal>
+            <div class="media"><img src={reel.image} width="720" height="1280" alt={alt(reel)} loading="lazy" decoding="async" /></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="g-info">
+      <div class="g-text">
+        <h3>{pick(ghareeb, 'heading', lang)}</h3>
+        <p>{pick(ghareeb, 'text', lang)}</p>
+        <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
       </div>
-    </section>
-  ))}
+      <div class="g-side">
+        <dl class="numbers">
+          {ghareeb.numbers.map((n) => (
+            <div><dt>{n.value}</dt><dd>{pick(n, 'label', lang)}</dd></div>
+          ))}
+        </dl>
+        <a class="more" href={ghareeb.site}>{pick(ghareeb, 'link_label', lang)}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="content">
+    <SectionHead title={pick(content, 'title', lang)} number={content.number} />
+    <ul class="cards">
+      {content.achievements.map((card) => (
+        <li data-reveal>
+          <div class="media" data-empty={card.image ? undefined : ''}>
+            {card.image && <img src={card.image} width="720" height="1280" alt="" loading="lazy" decoding="async" />}
+          </div>
+          <p class="cap"><span>{pick(card, 'title', lang)}</span><b>{card.total}</b></p>
+        </li>
+      ))}
+    </ul>
+    <p class="note">{pick(content, 'note', lang)}</p>
+  </section>
+
+  <section class="sec" id="frontend">
+    <SectionHead title={pick(frontend, 'title', lang)} number={frontend.number} />
+    <article class="proj featured">
+      <div class="proj-text">
+        <h3>{pick(featured, 'title', lang)}</h3>
+        <p>{pick(featured, 'text', lang)}</p>
+        <ul class="tags">{featured.tags.map((tag) => <li>{tag}</li>)}</ul>
+        <p class="links">
+          <a href={featured.code}>Code ↗</a>
+          {featured.live ? <a href={featured.live}>Live ↗</a> : <span class="soon">Live ↗</span>}
+        </p>
+      </div>
+      <div class="proj-media" data-reveal>
+        <div class="media shot-desktop"><img src={featured.image} width="1440" height="900" alt={`${pick(featured, 'title', lang)} · desktop`} loading="lazy" decoding="async" /></div>
+        <div class="media shot-mobile"><img src={featured.image_mobile} width="390" height="844" alt={`${pick(featured, 'title', lang)} · mobile`} loading="lazy" decoding="async" /></div>
+      </div>
+    </article>
+    {rows.map((p) => (
+      <article class="proj">
+        <div class="proj-text">
+          <h3>{pick(p, 'title', lang)}</h3>
+          <p>{pick(p, 'text', lang)}</p>
+          <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
+          <p class="links"><a href={p.code}>Code ↗</a><a href={p.live}>Live ↗</a></p>
+        </div>
+        <a class="proj-media media" href={p.live} data-reveal>
+          <img src={p.image} width="1440" height="900" alt={`${pick(p, 'title', lang)} · desktop`} loading="lazy" decoding="async" />
+        </a>
+      </article>
+    ))}
+  </section>
+
+  <section class="sec" id="skills">
+    <SectionHead title={pick(skills, 'title', lang)} number={skills.number} />
+    <ul class="cols skills">
+      {skills.groups.map((g) => (
+        <li>
+          <h3>{pick(g, 'title', lang)}</h3>
+          <p>{pick(g, 'items', lang)}</p>
+          {g.tools && <p class="tools">{g.tools}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sec" id="contact">
+    <SectionHead title={pick(contact, 'title', lang)} number={contact.number} />
+    <a class="email" href={`mailto:${contact.email}`}>{contact.email}</a>
+    <ul class="social">
+      {contact.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+    </ul>
+  </section>
 </Base>
 
+<script>
+  import { initReveal } from '../../scripts/reveal';
+  import { initWordScroll } from '../../scripts/wordscroll';
+  initWordScroll();
+  initReveal();
+</script>
+
 <style>
-  .hero {
-    min-block-size: calc(100svh - 5rem);
-    padding-block: clamp(2rem, 10svh, 9rem) var(--space-7);
-  }
+  .hero { min-block-size: calc(100svh - 4rem); padding-block: clamp(2rem, 10svh, 9rem) var(--space-7); }
   .hero-copy { position: relative; display: grid; gap: var(--space-4); max-inline-size: 46rem; }
   .hero-copy::before {
     content: '';
     position: absolute;
     inset: -6rem -1rem -9rem;
     z-index: -1;
-    background: radial-gradient(closest-side, rgb(7 7 7 / 0.92), rgb(7 7 7 / 0.8) 55%, rgb(7 7 7 / 0.35) 80%, rgb(7 7 7 / 0));
+    background: radial-gradient(closest-side, rgb(7 7 7 / 0.9), rgb(7 7 7 / 0.7) 55%, rgb(7 7 7 / 0.3) 80%, rgb(7 7 7 / 0));
   }
   .hero h1 { font-size: clamp(2.3rem, 9.4vw, 4.4rem); line-height: 1.22; }
   @media (min-width: 900px) { .hero h1 { font-size: clamp(3rem, 5.2vw, 4.6rem); } }
@@ -71,13 +171,84 @@ const sections = Object.entries(rest);
   @media (min-width: 700px) { .stats { justify-content: start; gap: var(--space-5); } }
   .stats div { display: grid; gap: 0.1rem; }
   .stats dt { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.45rem, 2.4vw, 2.1rem); line-height: 1.2; }
-  .stats dd { max-inline-size: 11ch; }
+  .stats dd { margin: 0; max-inline-size: 11ch; color: var(--text-dim); font-size: var(--fs-small); }
   @media (min-width: 700px) { .stats dd { max-inline-size: none; } }
-  .stats dd { margin: 0; color: var(--text-dim); font-size: var(--fs-small); }
 
-  .block { padding-block: var(--space-6); scroll-margin-block-start: var(--space-5); }
-  .block .calm { display: grid; gap: var(--space-3); max-inline-size: 46rem; }
-  .achievements { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
-  .achievements li { display: grid; gap: 0.15rem; }
-  .achievements span { color: var(--text-dim); font-size: var(--fs-small); }
+  .sec { display: grid; gap: var(--space-6); padding-block: clamp(4rem, 9vw, 8rem) 0; scroll-margin-block-start: var(--space-4); }
+  h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); color: var(--text-dim); font-size: var(--fs-small); }
+  .tags li + li::before { content: '·'; margin-inline-end: var(--space-3); }
+
+  .big { max-inline-size: 30em; font-size: clamp(1.5rem, 3.4vw, 2.7rem); line-height: 1.55; font-weight: 500; }
+  .big :global(.ws-word) { color: color-mix(in srgb, #fff calc(var(--p, 0) * 100%), #77706f); }
+  .cols { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .cols { grid-template-columns: repeat(4, 1fr); gap: var(--space-4); } }
+  .cols li { display: grid; gap: var(--space-2); align-content: start; }
+  .cols p { color: var(--text-dim); font-size: var(--fs-small); line-height: 1.8; }
+  .cols .tools { color: var(--text-grey); }
+
+  .media { display: block; overflow: hidden; }
+  .media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .g-media { display: grid; gap: var(--space-3); }
+  .g-site { aspect-ratio: 1440 / 900; }
+  .g-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+  .g-reels .media { aspect-ratio: 9 / 16; }
+  @media (min-width: 900px) {
+    .g-media { grid-template-columns: 2.6fr 1.4fr; align-items: start; gap: var(--space-4); }
+    .g-reels { gap: var(--space-3); }
+  }
+  .g-info { display: grid; gap: var(--space-5); }
+  @media (min-width: 900px) { .g-info { grid-template-columns: 1.4fr 1fr; align-items: end; } }
+  .g-text { display: grid; gap: var(--space-3); }
+  .g-text h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+  .g-text p { color: var(--text-dim); font-size: var(--fs-small); line-height: 1.9; }
+  .g-side { display: grid; gap: var(--space-3); }
+  @media (min-width: 900px) { .g-side { justify-items: end; } }
+  .numbers { display: flex; gap: var(--space-5); margin: 0; }
+  .numbers dt { font: 700 clamp(1.4rem, 2.4vw, 2rem) / 1.2 var(--font-display); }
+  .numbers dd { margin: 0; color: var(--text-dim); font-size: var(--fs-small); }
+  .more { font-size: var(--fs-small); }
+
+  .cards { display: grid; gap: var(--space-5) var(--space-4); grid-template-columns: 1fr; }
+  @media (min-width: 900px) {
+    .cards { grid-template-columns: repeat(3, 1fr); align-items: start; }
+    .cards li:nth-child(3n + 2) { margin-block-start: 77px; }
+  }
+  .cards .media { aspect-ratio: 9 / 16; }
+  .cards .media[data-empty] { border: 1px solid var(--line); }
+  .cap { display: flex; justify-content: space-between; gap: var(--space-3); padding-block-start: var(--space-2); font-size: var(--fs-small); color: var(--text-dim); max-inline-size: none; }
+  .cap b { font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+  .note { color: var(--text-dim); font-size: var(--fs-small); max-inline-size: none; }
+
+  .proj { display: grid; gap: var(--space-4); align-items: end; }
+  .proj + .proj { padding-block-start: var(--space-5); }
+  .proj-text { display: grid; gap: var(--space-3); align-content: end; }
+  .proj-text h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
+  .proj-text p { color: var(--text-dim); font-size: var(--fs-small); line-height: 1.9; }
+  .links { display: flex; gap: var(--space-4); }
+  .links a, .soon { font-size: var(--fs-small); color: var(--text); }
+  .soon { color: var(--text-dim); }
+  .proj-media { aspect-ratio: 1440 / 900; }
+  .featured .proj-media { display: flex; align-items: end; gap: var(--space-3); aspect-ratio: auto; }
+  .featured .shot-desktop { flex: 1; aspect-ratio: 1440 / 900; }
+  .featured .shot-mobile { inline-size: 18%; aspect-ratio: 390 / 844; }
+  @media (min-width: 900px) {
+    .proj { grid-template-columns: 1fr 1.6fr; gap: var(--space-6); }
+    .featured { grid-template-columns: 1fr 2.2fr; }
+  }
+
+  .skills h3 { color: var(--text); }
+  .email {
+    font: 400 clamp(1.7rem, 7vw, 5.2rem) / 1.15 var(--font-display);
+    direction: ltr;
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+    justify-self: start;
+  }
+  .email:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .social { display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: var(--fs-small); justify-content: flex-end; }
+  .sec:last-of-type { padding-block-end: var(--space-6); }
 </style>

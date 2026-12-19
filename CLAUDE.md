@@ -19,9 +19,10 @@ Routes: `/ar` (RTL, default) and `/en` (LTR). The language switch keeps the same
 - Every section has an `achievements` list; adding one renders automatically in both languages, no code change.
 
 ## Visual rules
-- No AI-generated images, logos, icons or banners. No stock "AI look" gradients or glows beyond the approved thermal background and cursor halo.
+- No AI-generated images, logos, icons or banners. No stock gradients or glows beyond the approved background and cursor halo.
 - Real screenshots and real frames only.
-- Background is plain #070707 with fine film grain. Color appears only in the single thermal blob and the cursor halo. Blob ramp by facing value (0 = grazing edge, 1 = facing camera): #E08A4E, #D56A4E, #AD3A6C, #6D4A7E, #9FB6BD, #D6DDE0, #F2E4E6.
+- Background is #070707 with fine film grain. Color lives only in the soft color-field shader (muted violet, magenta, coral, cool beige core) behind the hero, fading to near-black below it, plus the cursor halo.
+- Layout: no boxed cards or panel backgrounds. Each section starts with a thin full-width line, title on the start side, number like "(02)" on the end side.
 
 ## Skills
 - ui-ux-pro-max and design-system for accessibility, responsive, performance and tokens. brand for a short identity guide later.
