@@ -56,18 +56,26 @@
     ctx.putImageData(image, 0, 0);
     return `url(${c.toDataURL('image/png')})`;
   };
-  root.querySelector<HTMLElement>('.grain-soft')!.style.backgroundImage = noiseUrl(true);
-  root.querySelector<HTMLElement>('.grain-dark')!.style.backgroundImage = noiseUrl(false);
+  const whenIdle = (task: () => void) =>
+    'requestIdleCallback' in window ? requestIdleCallback(task, { timeout: 1500 }) : setTimeout(task, 150);
 
-  const ok = initBackground({ canvas, rtl: document.documentElement.dir === 'rtl' });
-  if (ok) {
-    root.dataset.ready = 'true';
-  } else {
-    canvas.remove();
-    const img = new Image();
-    img.className = 'bg-fallback';
-    img.alt = '';
-    img.src = innerWidth / innerHeight < 0.9 ? '/bg-fallback-mobile.jpg' : '/bg-fallback-desktop.jpg';
-    root.prepend(img);
-  }
+  whenIdle(() => {
+    root.querySelector<HTMLElement>('.grain-soft')!.style.backgroundImage = noiseUrl(true);
+  });
+  whenIdle(() => {
+    root.querySelector<HTMLElement>('.grain-dark')!.style.backgroundImage = noiseUrl(false);
+  });
+  whenIdle(() => {
+    const ok = initBackground({ canvas, rtl: document.documentElement.dir === 'rtl' });
+    if (ok) {
+      root.dataset.ready = 'true';
+    } else {
+      canvas.remove();
+      const img = new Image();
+      img.className = 'bg-fallback';
+      img.alt = '';
+      img.src = innerWidth / innerHeight < 0.9 ? '/bg-fallback-mobile.jpg' : '/bg-fallback-desktop.jpg';
+      root.prepend(img);
+    }
+  });
 </script>
