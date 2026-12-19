@@ -15,7 +15,7 @@ const topCards = top.cards
   .map((slug) => content.achievements.find((card) => card.image.includes(`-${slug}.`)))
   .filter((card) => card !== undefined);
 ---
-<Base lang={lang} path="ghareeb" title={pick(meta, 'title', lang)} description={pick(meta, 'description', lang)}>
+<Base lang={lang} path="ghareeb" title={pick(meta, 'title', lang)} description={pick(meta, 'description', lang)} image={`/media/og/ghareeb-${lang}.jpg`}>
   <ThermalBackground slot="background" />
   <Cursor lang={lang} />
 

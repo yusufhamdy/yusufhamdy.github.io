@@ -4,6 +4,18 @@
     "name_ar": "يوسف حمدي",
     "name_en": "Yusuf Hamdy"
   },
+  "meta": {
+    "not_found": {
+      "title_ar": "الصفحة دي مش موجودة.",
+      "title_en": "This page doesn't exist.",
+      "link_ar": "ارجع للرئيسية",
+      "link_en": "Back to home"
+    },
+    "home": {
+      "title_ar": "يوسف حمدي · Content Creator · Video Editor · Front-End Developer",
+      "title_en": "Yusuf Hamdy · Content Creator · Video Editor · Front-End Developer"
+    }
+  },
   "positioning": {
     "ar": "بعمل المنتج، وبعمل المحتوى اللي بيشد الناس ليه.",
     "en": "I make the product — and the content that pulls people to it."

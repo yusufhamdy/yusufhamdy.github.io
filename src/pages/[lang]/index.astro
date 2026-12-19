@@ -13,7 +13,7 @@ const [featured, ...rows] = frontend.achievements;
 const tags = lang === 'ar' ? ghareeb.tags_ar : ghareeb.tags_en;
 const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
 ---
-<Base lang={lang} title={pick(site.owner, 'name', lang)}>
+<Base lang={lang} title={pick(site.meta.home, 'title', lang)} description={pick(hero, 'intro', lang)} image={`/media/og/home-${lang}.jpg`}>
   <ThermalBackground slot="background" />
   <Cursor lang={lang} />
 

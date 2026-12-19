@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import ThermalBackground from '../components/ThermalBackground.astro';
+import site from '../../data/site.json';
+import { languages, pick } from '../lib/i18n';
+
+const { not_found: notFound } = site.meta;
+---
+<Base lang="ar" standalone title={`${notFound.title_ar} · ${site.owner.name_ar}`}>
+  <ThermalBackground slot="background" />
+  <section class="nf">
+    {languages.map((lang) => (
+      <div class="block" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-lang={lang}>
+        <h1>{pick(notFound, 'title', lang)}</h1>
+        <a href={`/${lang}`}>{pick(notFound, 'link', lang)}</a>
+      </div>
+    ))}
+  </section>
+  <script>
+    const lang = location.pathname.startsWith('/en') ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll<HTMLElement>('.nf .block').forEach((block) => {
+      block.hidden = block.dataset.lang !== lang;
+    });
+  </script>
+</Base>
+
+<style>
+  .nf { min-block-size: 70svh; display: grid; align-content: center; gap: var(--space-5); padding-inline: var(--gutter); }
+  .block { display: grid; gap: var(--space-3); justify-items: start; }
+  .block[hidden] { display: none; }
+  h1 { font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.3; }
+  a { font-size: var(--fs-small); }
+</style>

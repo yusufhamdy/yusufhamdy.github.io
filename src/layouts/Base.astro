@@ -3,8 +3,12 @@ import '../styles/global.css';
 import { dir, otherLang, pick, t, type Lang } from '../lib/i18n';
 import site from '../../data/site.json';
 
-interface Props { lang: Lang; path?: string; title: string; description?: string; }
-const { lang, path = '', title, description } = Astro.props;
+interface Props { lang: Lang; path?: string; title: string; description?: string; image?: string; standalone?: boolean; }
+const { lang, path = '', title, description, image, standalone = false } = Astro.props;
+const origin = Astro.site!.origin;
+const pageUrl = (l: Lang) => `${origin}/${l}/${path ? `${path}/` : ''}`;
+const ogLocale = { ar: 'ar_EG', en: 'en_US' } as const;
+const imageUrl = image ? `${origin}${image}` : undefined;
 const other = otherLang(lang);
 const switchHref = `/${other}${path ? `/${path}` : ''}`;
 ---
@@ -17,6 +21,30 @@ const switchHref = `/${other}${path ? `/${path}` : ''}`;
     <meta name="robots" content="noindex" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {!standalone && (
+      <>
+        <link rel="canonical" href={pageUrl(lang)} />
+        <link rel="alternate" hreflang="ar" href={pageUrl('ar')} />
+        <link rel="alternate" hreflang="en" href={pageUrl('en')} />
+        <link rel="alternate" hreflang="x-default" href={pageUrl('ar')} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl(lang)} />
+        <meta property="og:title" content={title} />
+        {description && <meta property="og:description" content={description} />}
+        <meta property="og:locale" content={ogLocale[lang]} />
+        <meta property="og:locale:alternate" content={ogLocale[otherLang(lang)]} />
+        {imageUrl && <meta property="og:image" content={imageUrl} />}
+        {imageUrl && <meta property="og:image:width" content="1200" />}
+        {imageUrl && <meta property="og:image:height" content="630" />}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        {description && <meta name="twitter:description" content={description} />}
+        {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+      </>
+    )}
     <link rel="preload" href="/fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>
