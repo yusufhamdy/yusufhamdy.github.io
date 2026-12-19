@@ -101,6 +101,7 @@ const topCards = top.cards
 
 <style>
   .head { position: relative; display: grid; align-content: space-between; gap: var(--space-6); min-block-size: calc(88svh - 4rem); padding-block: clamp(2rem, 10svh, 8rem) 0; max-inline-size: 52rem; }
+  @media (min-width: 1024px) { .head { align-content: start; gap: 56px; min-block-size: 0; } }
   @media (max-width: 699px) {
     .head::before { inset-inline: -2rem; background: linear-gradient(rgb(7 7 7 / 0), rgb(7 7 7 / 0.88) 14%, rgb(7 7 7 / 0.88) 86%, rgb(7 7 7 / 0)); }
   }
@@ -127,6 +128,10 @@ const topCards = top.cards
   ul { margin: 0; padding: 0; list-style: none; }
   .tags { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); color: var(--text-dim); font-size: var(--fs-small); }
   .tags li + li::before { content: '·'; margin-inline-end: var(--space-3); }
+  @media (max-width: 767px) {
+    .tags { direction: inherit; gap: 10px 20px; justify-content: flex-start; }
+    .tags li + li::before { content: none; }
+  }
 
   .media { display: block; overflow: hidden; }
   .media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
@@ -135,6 +140,11 @@ const topCards = top.cards
   .shot-desktop { flex: 1; aspect-ratio: 1440 / 900; }
   .shot-mobile { inline-size: 26%; aspect-ratio: 390 / 844; }
   @media (min-width: 900px) { .shot-mobile { inline-size: 18%; } }
+  @media (min-width: 1024px) {
+    .shot { justify-content: center; }
+    .shot-desktop { flex: none; inline-size: min(96svh, 72%); }
+    .shot-mobile { inline-size: min(30svh, 18%); }
+  }
 
   .nums { display: grid; grid-template-columns: 1fr; gap: var(--space-4); margin: 0; }
   @media (min-width: 700px) { .nums { grid-template-columns: repeat(3, 1fr); } }
@@ -149,6 +159,7 @@ const topCards = top.cards
     .cards { grid-template-columns: repeat(3, 1fr); justify-items: stretch; align-items: start; }
     .cards li { max-inline-size: none; }
   }
+  @media (min-width: 1024px) { .cards li { max-inline-size: calc(65svh * 9 / 16); margin-inline: auto; } }
   .cards .media { position: relative; aspect-ratio: 9 / 16; }
   .cards video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s; }
   .cards li.is-playing video { opacity: 1; }
