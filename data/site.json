@@ -57,7 +57,7 @@
   ],
   "sections": {
     "hero": {
-      "eyebrow_ar": "صانع محتوى · Video Editor · Front-End Developer",
+      "eyebrow_ar": "Content Creator · Video Editor · Front-End Developer",
       "eyebrow_en": "Content Creator · Video Editor · Front-End Developer",
       "title_ar": "بعمل المنتج، وبعمل المحتوى اللي بيشد الناس ليه.",
       "title_en": "I make the product — and the content that pulls people to it.",
@@ -222,8 +222,7 @@
           "video_mp4": "/media/content-maun.mp4",
           "video_webm": "/media/content-maun.webm",
           "date": "2026-12-18",
-          "link": "",
-          "ratio": "9 / 16"
+          "link": ""
         },
         {
           "title_ar": "همزة لمزة",
@@ -234,8 +233,7 @@
           "video_mp4": "/media/content-humazah.mp4",
           "video_webm": "/media/content-humazah.webm",
           "date": "2026-12-18",
-          "link": "",
-          "ratio": "9 / 16"
+          "link": ""
         },
         {
           "title_ar": "دساها",
@@ -246,8 +244,7 @@
           "video_mp4": "/media/content-dassaha.mp4",
           "video_webm": "/media/content-dassaha.webm",
           "date": "2026-12-18",
-          "link": "",
-          "ratio": "9 / 16"
+          "link": ""
         },
         {
           "title_ar": "طريقة الحفظ اللي ختمت بيها",
@@ -258,8 +255,7 @@
           "video_mp4": "/media/content-method.mp4",
           "video_webm": "/media/content-method.webm",
           "date": "2026-12-18",
-          "link": "",
-          "ratio": "9 / 16"
+          "link": ""
         },
         {
           "title_ar": "5 أسرار لحفظ القرآن",
@@ -270,8 +266,7 @@
           "video_mp4": "/media/content-5secrets.mp4",
           "video_webm": "/media/content-5secrets.webm",
           "date": "2026-12-18",
-          "link": "https://youtu.be/6kpnoiM8zgI",
-          "ratio": "16 / 9"
+          "link": "https://youtu.be/6kpnoiM8zgI"
         },
         {
           "title_ar": "طريقة حفظ البينة",
@@ -282,8 +277,7 @@
           "video_mp4": "/media/content-bayyina.mp4",
           "video_webm": "/media/content-bayyina.webm",
           "date": "2026-12-18",
-          "link": "",
-          "ratio": "9 / 16"
+          "link": ""
         }
       ],
       "views_ar": "مشاهدة",
