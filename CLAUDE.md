@@ -44,3 +44,7 @@ RTL with logical CSS properties only (inline-start/end, margin-inline, etc.). Fo
 
 ## Git
 Local only until Yusuf approves creating a GitHub repo. `_refs/` (read-only clones of his GitHub projects) is gitignored and never modified.
+
+## Launch checklist
+- Until the custom domain is connected, every page has <meta name="robots" content="noindex"> (src/layouts/Base.astro) and public/robots.txt disallows all. Remove both at launch.
+- /lab pages are dev-only: they are excluded from the production build.

@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 
 const targets = [
   { name: 'ghareeb', url: 'https://ghareebalquran.com', wait: 2500 },
-  { name: 'freshcart', url: 'http://localhost:5199/', wait: 4000 },
+  { name: 'freshcart', url: 'https://freshcart-fcis3.vercel.app/', wait: 4000 },
   { name: 'adasa', url: 'https://yusufhamdy.github.io/adasa-blog/', wait: 2500 },
   { name: 'mudabbir', url: 'https://yusufhamdy.github.io/mudabbir/', wait: 2500 },
   { name: 'contacthub', url: 'http://localhost:5198/', wait: 1000, seed: true },
@@ -25,7 +25,7 @@ const browser = await chromium.launch({
   args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization'],
 });
 for (const [label, viewport] of Object.entries(sizes)) {
-  for (const t of targets) {
+  for (const t of targets.filter((x) => !process.env.ONLY || x.name === process.env.ONLY)) {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce', locale: 'en-US' });
     if (t.seed) await ctx.addInitScript((d) => localStorage.setItem('contactHub.contacts', JSON.stringify(d)), demo);
     const page = await ctx.newPage();

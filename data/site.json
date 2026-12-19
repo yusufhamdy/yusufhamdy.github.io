@@ -71,9 +71,9 @@
         "views": { "tiktok": "1.10M", "instagram": "43K", "youtube": "40K", "total": "1.19M" }
       },
       "achievements": [
-        { "title_ar": "اليوم 4", "title_en": "Day 4", "image": "/media/reel-day04.jpg", "alt_ar": "لقطة من فيديو اليوم 4", "alt_en": "Frame from the Day 4 video", "date": "2026-12-18", "link": "" },
-        { "title_ar": "اليوم 7", "title_en": "Day 7", "image": "/media/reel-day07.jpg", "alt_ar": "لقطة من فيديو اليوم 7", "alt_en": "Frame from the Day 7 video", "date": "2026-12-18", "link": "" },
-        { "title_ar": "اليوم 16", "title_en": "Day 16", "image": "/media/reel-day16.jpg", "alt_ar": "لقطة من فيديو اليوم 16", "alt_en": "Frame from the Day 16 video", "date": "2026-12-18", "link": "" }
+        { "title_ar": "اليوم 4", "title_en": "Day 4", "image": "/media/reel-day04.jpg", "alt_ar": "لقطة من فيديو الماعون", "alt_en": "Still from the Al-Ma'un video", "date": "2026-12-18", "link": "" },
+        { "title_ar": "اليوم 7", "title_en": "Day 7", "image": "/media/reel-day07.jpg", "alt_ar": "لقطة من فيديو همزة لمزة", "alt_en": "Still from the Humazah Lumazah video", "date": "2026-12-18", "link": "" },
+        { "title_ar": "اليوم 16", "title_en": "Day 16", "image": "/media/reel-day16.jpg", "alt_ar": "لقطة من فيديو دساها", "alt_en": "Still from the Dassaha video", "date": "2026-12-18", "link": "" }
       ]
     },
     "content": {
@@ -86,9 +86,9 @@
         { "title_ar": "الماعون", "title_en": "Al-Ma'un", "total": "712K", "platforms": "TikTok 705.9K · Instagram 4,254 · YouTube 2.4K", "image": "/media/reel-day04.jpg", "date": "2026-12-18", "link": "" },
         { "title_ar": "همزة لمزة", "title_en": "Humazah Lumazah", "total": "122K", "platforms": "TikTok 117.9K · Instagram 2,781 · YouTube 1.6K", "image": "/media/reel-day07.jpg", "date": "2026-12-18", "link": "" },
         { "title_ar": "دساها", "title_en": "Dassaha", "total": "119K", "platforms": "TikTok 114.5K · Instagram 2,341 · YouTube 2.2K", "image": "/media/reel-day16.jpg", "date": "2026-12-18", "link": "" },
-        { "title_ar": "طريقة الحفظ اللي ختمت بيها", "title_en": "The method I finished the Quran with", "total": "98K", "platforms": "Instagram 98K", "image": "", "date": "2026-12-18", "link": "" },
-        { "title_ar": "5 أسرار لحفظ القرآن", "title_en": "5 secrets to memorizing the Quran", "total": "60K", "platforms": "YouTube 59,956", "image": "", "date": "2026-12-18", "link": "https://youtu.be/6kpnoiM8zgI" },
-        { "title_ar": "طريقة حفظ البينة", "title_en": "How to memorize Al-Bayyina", "total": "21K", "platforms": "TikTok 15.3K · Instagram 6,027", "image": "", "date": "2026-12-18", "link": "" }
+        { "title_ar": "طريقة الحفظ اللي ختمت بيها", "title_en": "The method I finished the Quran with", "total": "98K", "platforms": "Instagram 98K", "image": "/media/content-method.jpg", "date": "2026-12-18", "link": "" },
+        { "title_ar": "5 أسرار لحفظ القرآن", "title_en": "5 secrets to memorizing the Quran", "total": "60K", "platforms": "YouTube 59,956", "image": "/media/content-5secrets.jpg", "date": "2026-12-18", "link": "https://youtu.be/6kpnoiM8zgI" },
+        { "title_ar": "طريقة حفظ البينة", "title_en": "How to memorize Al-Bayyina", "total": "21K", "platforms": "TikTok 15.3K · Instagram 6,027", "image": "/media/content-bayyina.jpg", "date": "2026-12-18", "link": "" }
       ]
     },
     "frontend": {
@@ -101,7 +101,7 @@
           "text_ar": "متجر أونلاين كامل: منتجات، وسلة، وWishlist، ودفع، وتسجيل دخول، وطلبات.",
           "text_en": "A complete online store: products, cart, wishlist, checkout, login and orders.",
           "tags": ["React", "Vite", "Tailwind", "API"],
-          "live": "", "code": "https://github.com/yusufhamdy/freshcart",
+          "live": "https://freshcart-fcis3.vercel.app", "code": "https://github.com/yusufhamdy/freshcart",
           "image": "/media/freshcart-desktop.jpg", "image_mobile": "/media/freshcart-mobile.jpg"
         },
         {

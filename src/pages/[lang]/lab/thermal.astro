@@ -4,7 +4,7 @@ import ThermalBackground from '../../../components/ThermalBackground.astro';
 import Cursor from '../../../components/Cursor.astro';
 import { languages, t, type Lang } from '../../../lib/i18n';
 
-export const getStaticPaths = () => languages.map((lang) => ({ params: { lang } }));
+export const getStaticPaths = () => (import.meta.env.PROD ? [] : languages.map((lang) => ({ params: { lang } })));
 const lang = Astro.params.lang as Lang;
 
 const copy = {

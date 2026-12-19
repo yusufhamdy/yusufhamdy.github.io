@@ -29,3 +29,11 @@ shots/
 Fonts/
 Refernce/
 .claude/
+
+# secrets and local tooling
+.env.*
+*.pem
+*.key
+.vercel/
+.wrangler/
+*.log
