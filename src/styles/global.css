@@ -2,7 +2,7 @@
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: dark; background: var(--bg); }
+html { color-scheme: dark; background: var(--bg); overflow-x: clip; }
 body {
   margin: 0;
   min-block-size: 100vh;
@@ -40,15 +40,11 @@ img { display: block; max-inline-size: 100%; }
   justify-content: space-between;
   padding: var(--space-3) var(--gutter);
 }
-.lang-switch {
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--scrim);
-  text-decoration: none;
-  font-size: var(--fs-small);
-}
-.lang-switch:hover { border-color: var(--text-dim); }
+.site-name { font-weight: 700; text-decoration: none; }
+.site-header nav ul { display: flex; margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); }
+.site-header nav li + li::before { content: '·'; margin-inline: 0.6em; color: var(--text-dim); }
+.site-header nav a { color: #d6cfd0; text-decoration: none; padding-block: var(--space-2); }
+.site-header nav a:hover { color: var(--text); }
 
 main { position: relative; z-index: 2; padding-inline: var(--gutter); }
 .calm {

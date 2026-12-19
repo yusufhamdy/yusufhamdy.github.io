@@ -8,6 +8,23 @@
     "ar": "بعمل المنتج، وبعمل المحتوى اللي بيشد الناس ليه.",
     "en": "I make the product — and the content that pulls people to it."
   },
+  "nav": [
+    {
+      "label_ar": "الشغل",
+      "label_en": "Work",
+      "href": "ghareeb"
+    },
+    {
+      "label_ar": "عني",
+      "label_en": "About",
+      "href": "skills"
+    },
+    {
+      "label_ar": "كلّمني",
+      "label_en": "Contact",
+      "href": "contact"
+    }
+  ],
   "accounts": [
     {
       "platform": "TikTok",
@@ -42,9 +59,31 @@
     "hero": {
       "title_ar": "بعمل المنتج، وبعمل المحتوى اللي بيشد الناس ليه.",
       "title_en": "I make the product — and the content that pulls people to it.",
-      "intro_ar": "",
-      "intro_en": "",
-      "achievements": []
+      "intro_ar": "بنيت موقع غريب القرآن بنفسي، وكتبت وصورت ومنتجت كل فيديو في تحدي غريب عم.",
+      "intro_en": "I built the Ghareeb Al-Quran website myself, and I wrote, filmed and edited every video in the Ghareeb Amma challenge.",
+      "achievements": [],
+      "eyebrow_ar": "صانع محتوى · Front-end developer",
+      "eyebrow_en": "Content creator · Front-end developer",
+      "stats": [
+        {
+          "value": "1.19M",
+          "label_ar": "مشاهدة في 20 يوم",
+          "label_en": "views in 20 days",
+          "asOf": "2026-12-18"
+        },
+        {
+          "value": "705.9K",
+          "label_ar": "مشاهدة يوم الماعون",
+          "label_en": "views on the Al-Ma'un day",
+          "asOf": "2026-12-18"
+        },
+        {
+          "value": "15.1K",
+          "label_ar": "متابع تيك توك",
+          "label_en": "TikTok followers",
+          "asOf": "2026-12-18"
+        }
+      ]
     },
     "ghareeb": {
       "title_ar": "غريب عمّة",

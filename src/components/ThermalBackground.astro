@@ -1,56 +1,73 @@
 ---
 ---
 <div class="thermal" aria-hidden="true">
-  <div class="blob-stage"><canvas class="blob-canvas"></canvas></div>
-  <div class="grain"></div>
+  <canvas class="bg-canvas"></canvas>
+  <div class="grain grain-soft"></div>
+  <div class="grain grain-dark"></div>
 </div>
 
 <style is:global>
   .thermal { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: #070707; overflow: hidden; }
-  .blob-stage { position: absolute; transform-origin: center; will-change: transform, opacity; }
-  .blob-canvas { inline-size: 100%; block-size: 100%; display: block; }
+  .bg-canvas, .bg-fallback { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; }
+  .bg-fallback { object-fit: cover; }
+  html[dir="ltr"] .bg-fallback { transform: scaleX(-1); }
   .grain {
     position: absolute;
-    inset: -50%;
-    opacity: 0.1;
+    inset: -12%;
     background-size: 220px 220px;
-    animation: grain 0.8s steps(6) infinite;
+    animation: grain 1s infinite;
+    animation-timing-function: steps(1);
   }
+  .grain-soft { mix-blend-mode: overlay; opacity: 0.32; }
+  .grain-dark { opacity: 0.07; }
   @keyframes grain {
     0% { transform: translate(0, 0); }
-    20% { transform: translate(-7%, 4%); }
-    40% { transform: translate(5%, -9%); }
-    60% { transform: translate(-3%, 8%); }
-    80% { transform: translate(9%, 2%); }
-    100% { transform: translate(0, 0); }
+    8% { transform: translate(-5%, 3%); }
+    16% { transform: translate(4%, -7%); }
+    25% { transform: translate(-2%, 6%); }
+    33% { transform: translate(7%, 1%); }
+    41% { transform: translate(-6%, -4%); }
+    50% { transform: translate(3%, 5%); }
+    58% { transform: translate(-7%, 2%); }
+    66% { transform: translate(5%, -3%); }
+    75% { transform: translate(-3%, -6%); }
+    83% { transform: translate(6%, 4%); }
+    91% { transform: translate(-4%, 7%); }
   }
   @media (prefers-reduced-motion: reduce) { .grain { animation: none; } }
 </style>
 
 <script>
-  import { initThermal } from '../scripts/thermal';
+  import { initBackground } from '../scripts/background';
 
   const root = document.querySelector<HTMLElement>('.thermal')!;
-  const stage = root.querySelector<HTMLElement>('.blob-stage')!;
-  const canvas = root.querySelector<HTMLCanvasElement>('.blob-canvas')!;
-  const grain = root.querySelector<HTMLElement>('.grain')!;
+  const canvas = root.querySelector<HTMLCanvasElement>('.bg-canvas')!;
 
-  const noise = document.createElement('canvas');
-  noise.width = noise.height = 220;
-  const ctx = noise.getContext('2d')!;
-  const image = ctx.createImageData(220, 220);
-  for (let i = 0; i < image.data.length; i += 4) {
-    image.data.set([255, 255, 255, Math.random() * 255], i);
+  const noiseUrl = (gray: boolean) => {
+    const size = 220;
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const ctx = c.getContext('2d')!;
+    const image = ctx.createImageData(size, size);
+    for (let i = 0; i < image.data.length; i += 4) {
+      const v = gray ? 128 + (Math.random() - 0.5) * 190 : Math.random() * 255;
+      image.data.set(gray ? [v, v, v, 255] : [255, 255, 255, v], i);
+    }
+    ctx.putImageData(image, 0, 0);
+    return `url(${c.toDataURL('image/png')})`;
+  };
+  root.querySelector<HTMLElement>('.grain-soft')!.style.backgroundImage = noiseUrl(true);
+  root.querySelector<HTMLElement>('.grain-dark')!.style.backgroundImage = noiseUrl(false);
+
+  const ok = initBackground({ canvas, rtl: document.documentElement.dir === 'rtl' });
+  if (ok) {
+    root.dataset.ready = 'true';
+  } else {
+    canvas.remove();
+    const img = new Image();
+    img.className = 'bg-fallback';
+    img.alt = '';
+    img.src = innerWidth / innerHeight < 0.9 ? '/bg-fallback-mobile.jpg' : '/bg-fallback-desktop.jpg';
+    root.prepend(img);
   }
-  ctx.putImageData(image, 0, 0);
-  grain.style.backgroundImage = `url(${noise.toDataURL('image/png')})`;
-
-  const ok = initThermal({
-    stage,
-    canvas,
-    anchor: document.querySelector<HTMLElement>('[data-thermal-anchor]'),
-    rtl: document.documentElement.dir === 'rtl',
-    fallbackSrc: '/thermal-blob.png',
-  });
-  if (ok) stage.dataset.ready = 'true';
 </script>

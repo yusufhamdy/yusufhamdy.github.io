@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { dir, otherLang, t, type Lang } from '../lib/i18n';
+import { dir, otherLang, pick, t, type Lang } from '../lib/i18n';
+import site from '../../data/site.json';
 
 interface Props { lang: Lang; path?: string; title: string; }
 const { lang, path = '', title } = Astro.props;
@@ -21,8 +22,13 @@ const switchHref = `/${other}${path ? `/${path}` : ''}`;
   <body>
     <a class="skip-link" href="#main">{t(lang).skip}</a>
     <header class="site-header">
-      <span></span>
-      <a class="lang-switch" href={switchHref} hreflang={other} lang={other}>{t(lang).switchTo}</a>
+      <a class="site-name" href={`/${lang}`}>{pick(site.owner, 'name', lang)}</a>
+      <nav aria-label={t(lang).menu}>
+        <ul>
+          {site.nav.map((item) => <li><a href={`/${lang}#${item.href}`}>{pick(item, 'label', lang)}</a></li>)}
+          <li><a class="lang-switch" href={switchHref} hreflang={other} lang={other}>{t(lang).switchTo}</a></li>
+        </ul>
+      </nav>
     </header>
     <slot name="background" />
     <main id="main"><slot /></main>

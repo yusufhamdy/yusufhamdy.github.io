@@ -5,8 +5,8 @@ export const dir = (lang: Lang) => (lang === 'ar' ? 'rtl' : 'ltr');
 export const otherLang = (lang: Lang): Lang => (lang === 'ar' ? 'en' : 'ar');
 
 const ui = {
-  ar: { switchTo: 'English', skip: 'تخطَّ إلى المحتوى', view: 'شوف' },
-  en: { switchTo: 'العربية', skip: 'Skip to content', view: 'View' },
+  ar: { switchTo: 'English', skip: 'تخطَّ إلى المحتوى', menu: 'القائمة', menu: 'القائمة', view: 'شوف' },
+  en: { switchTo: 'العربية', skip: 'Skip to content', menu: 'Main menu', menu: 'Main menu', view: 'View' },
 } as const;
 
 export const t = (lang: Lang) => ui[lang];

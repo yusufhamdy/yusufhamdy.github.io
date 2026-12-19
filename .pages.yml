@@ -121,6 +121,37 @@
                       "type": "image"
                     }
                   ]
+                },
+                {
+                  "name": "eyebrow_ar",
+                  "type": "string"
+                },
+                {
+                  "name": "eyebrow_en",
+                  "type": "string"
+                },
+                {
+                  "name": "stats",
+                  "type": "object",
+                  "list": true,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "type": "string"
+                    },
+                    {
+                      "name": "label_ar",
+                      "type": "string"
+                    },
+                    {
+                      "name": "label_en",
+                      "type": "string"
+                    },
+                    {
+                      "name": "asOf",
+                      "type": "string"
+                    }
+                  ]
                 }
               ]
             },
@@ -575,6 +606,25 @@
                   "type": "string"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "name": "nav",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "label_ar",
+              "type": "string"
+            },
+            {
+              "name": "label_en",
+              "type": "string"
+            },
+            {
+              "name": "href",
+              "type": "string"
             }
           ]
         }

@@ -1,14 +1,83 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ThermalBackground from '../../components/ThermalBackground.astro';
+import Cursor from '../../components/Cursor.astro';
 import site from '../../../data/site.json';
 import { languages, pick, type Lang } from '../../lib/i18n';
 
 export const getStaticPaths = () => languages.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
+const { hero, ...rest } = site.sections;
+const sections = Object.entries(rest);
 ---
 <Base lang={lang} title={pick(site.owner, 'name', lang)}>
-  <section class="calm">
-    <p class="eyebrow">{pick(site.owner, 'name', lang)}</p>
-    <h1>{site.positioning[lang]}</h1>
+  <ThermalBackground slot="background" />
+  <Cursor lang={lang} />
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">{pick(hero, 'eyebrow', lang)}</p>
+      <h1>{pick(hero, 'title', lang)}</h1>
+      <p class="lead">{pick(hero, 'intro', lang)}</p>
+      <dl class="stats">
+        {hero.stats.map((stat) => (
+          <div>
+            <dt>{stat.value}</dt>
+            <dd>{pick(stat, 'label', lang)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   </section>
+
+  {sections.map(([id, section]) => (
+    <section class="block" id={id}>
+      <div class="calm">
+        <h2>{pick(section, 'title', lang)}</h2>
+        {pick(section, 'intro', lang) && <p>{pick(section, 'intro', lang)}</p>}
+        {section.achievements.length > 0 && (
+          <ul class="achievements">
+            {section.achievements.map((item) => (
+              <li>
+                <strong>{pick(item, 'title', lang)}</strong>
+                {item.value && <span>{item.value}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  ))}
 </Base>
+
+<style>
+  .hero {
+    min-block-size: calc(100svh - 5rem);
+    padding-block: clamp(2rem, 10svh, 9rem) var(--space-7);
+  }
+  .hero-copy { position: relative; display: grid; gap: var(--space-4); max-inline-size: 46rem; }
+  .hero-copy::before {
+    content: '';
+    position: absolute;
+    inset: -6rem -1rem -9rem;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(7 7 7 / 0.92), rgb(7 7 7 / 0.8) 55%, rgb(7 7 7 / 0.35) 80%, rgb(7 7 7 / 0));
+  }
+  .hero h1 { font-size: clamp(2.3rem, 9.4vw, 4.4rem); line-height: 1.22; }
+  @media (min-width: 900px) { .hero h1 { font-size: clamp(3rem, 5.2vw, 4.6rem); } }
+  .eyebrow { color: var(--text-dim); }
+  .lead { color: #d6cfd0; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.9; }
+  .stats { display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between; gap: var(--space-3); margin: 0; }
+  @media (min-width: 700px) { .stats { justify-content: start; gap: var(--space-5); } }
+  .stats div { display: grid; gap: 0.1rem; }
+  .stats dt { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.45rem, 2.4vw, 2.1rem); line-height: 1.2; }
+  .stats dd { max-inline-size: 11ch; }
+  @media (min-width: 700px) { .stats dd { max-inline-size: none; } }
+  .stats dd { margin: 0; color: var(--text-dim); font-size: var(--fs-small); }
+
+  .block { padding-block: var(--space-6); scroll-margin-block-start: var(--space-5); }
+  .block .calm { display: grid; gap: var(--space-3); max-inline-size: 46rem; }
+  .achievements { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+  .achievements li { display: grid; gap: 0.15rem; }
+  .achievements span { color: var(--text-dim); font-size: var(--fs-small); }
+</style>

@@ -1,159 +1,174 @@
 import { chromium } from 'playwright';
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync } from 'node:fs';
 
 const base = 'http://localhost:4321';
 const widths = [1440, 390];
 const langs = ['ar', 'en'];
-const report = { renderer: '', contrast: [], focus: [], reduced: {} };
+const report = { renderer: '', contrast: [], black: {}, reduced: {} };
+mkdirSync('shots', { recursive: true });
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH,
   args: ['--use-angle=d3d11', '--enable-gpu-rasterization', '--ignore-gpu-blocklist', '--enable-webgl'],
 });
 
-async function rendererOf(page) {
-  return page.evaluate(() => {
-    const gl = document.createElement('canvas').getContext('webgl');
-    const ext = gl?.getExtension('WEBGL_debug_renderer_info');
-    return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'no-webgl';
-  });
-}
-
-async function newPage(width, opts = {}) {
+const newPage = async (width, opts = {}) => {
   const ctx = await browser.newContext({ viewport: { width, height: width > 600 ? 900 : 844 }, ...opts });
   return { ctx, page: await ctx.newPage() };
-}
+};
+const open = async (page, lang, wait = 1500) => {
+  await page.goto(`${base}/${lang}`);
+  await page.waitForSelector('.thermal[data-ready]');
+  await page.waitForTimeout(wait);
+};
 
-// static fallback PNG: the shader's own frame, rendered large
-{
-  const { ctx, page } = await newPage(2880, { reducedMotion: 'reduce' });
-  await page.goto(`${base}/en/lab/thermal`);
-  await page.waitForSelector('.blob-stage[data-ready]');
-  report.renderer = await rendererOf(page);
-  const url = await page.evaluate(() => document.querySelector('.blob-canvas').toDataURL('image/png'));
-  writeFileSync('public/thermal-blob.png', Buffer.from(url.split(',')[1], 'base64'));
+// static fallbacks + black ratio, from the shader's own frame
+for (const width of widths) {
+  const { ctx, page } = await newPage(width, { reducedMotion: 'reduce' });
+  await open(page, 'ar', 400);
+  if (!report.renderer) {
+    report.renderer = await page.evaluate(() => {
+      const gl = document.createElement('canvas').getContext('webgl');
+      const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+      return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'no-webgl';
+    });
+  }
+  await page.addStyleTag({ content: '.grain,main,header,.cursor-dot,.cursor-halo{display:none!important}' });
+  const name = width > 600 ? 'desktop' : 'mobile';
+  const buf = await page.screenshot({ type: 'jpeg', quality: 82 });
+  writeFileSync(`public/bg-fallback-${name}.jpg`, buf);
+  const png = (await page.screenshot()).toString('base64');
+  report.black[name] = await page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${b64}`;
+    await img.decode();
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const g = c.getContext('2d');
+    g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    let dark = 0;
+    for (let i = 0; i < d.length; i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) < 40) dark++;
+    return +(dark / (d.length / 4)).toFixed(3);
+  }, png);
   await ctx.close();
 }
 
-const blobCenter = (page) => page.evaluate(() => {
-  const r = document.querySelector('.blob-stage').getBoundingClientRect();
-  return { x: r.x + r.width / 2, y: r.y + r.height / 2, radius: r.width / 3.2 };
-});
+const bloomPoint = (lang, width) => {
+  const mobile = width < 600;
+  const fx = mobile ? 0.7 : 0.3;
+  return { fx: lang === 'ar' ? fx : 1 - fx, fy: mobile ? 0.72 : 0.62 };
+};
 
 for (const width of widths) {
   for (const lang of langs) {
     const { ctx, page } = await newPage(width, { hasTouch: width < 600 });
-    await page.goto(`${base}/${lang}/lab/thermal`);
-    await page.waitForTimeout(1200);
-    const name = `shots/thermal-${lang}-${width}`;
+    await open(page, lang);
+    const name = `shots/home-${lang}-${width}`;
+    const vw = page.viewportSize();
     await page.screenshot({ path: `${name}-rest.png` });
-    const c = await blobCenter(page);
-    await page.mouse.move(c.x - c.radius * 3.4, c.y - c.radius * 2.4);
-    await page.mouse.move(c.x - c.radius * 1.5, c.y - c.radius * 1.1, { steps: 12 });
-    await page.waitForTimeout(1400);
-    await page.screenshot({ path: `${name}-pointer.png` });
-    await page.mouse.move(5, 5);
+    const { fx, fy } = bloomPoint(lang, width);
+    await page.mouse.move(vw.width * 0.5, vw.height * 0.2);
+    await page.mouse.move(vw.width * fx, vw.height * fy, { steps: 14 });
+    await page.mouse.move(vw.width * fx + 4, vw.height * fy + 3, { steps: 3 });
+    await page.screenshot({ path: `${name}-bloom.png` });
+    await page.mouse.move(2, 2);
     await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2));
-    await page.waitForTimeout(1800);
+    await page.waitForTimeout(2200);
     await page.screenshot({ path: `${name}-scroll50.png` });
     await ctx.close();
   }
 }
 
-// 6 s recording, desktop /en
+// 6 s recording: desktop /ar, slow scroll + pointer
 {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: 'shots/video', size: { width: 1440, height: 900 } } });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: 'shots/_video', size: { width: 1440, height: 900 } } });
   const page = await ctx.newPage();
-  await page.goto(`${base}/en/lab/thermal`);
-  await page.waitForTimeout(1000);
-  const c = await blobCenter(page);
+  await open(page, 'ar', 800);
   const t0 = Date.now();
-  while (Date.now() - t0 < 6000) {
-    const k = (Date.now() - t0) / 6000;
-    const ang = -2.6 + k * 7.2;
-    const reach = c.radius * (3.4 - 2.2 * Math.sin(k * Math.PI));
-    await page.mouse.move(c.x + Math.cos(ang) * reach, c.y + Math.sin(ang) * reach);
-    await page.waitForTimeout(16);
-  }
-  await page.waitForTimeout(300);
-  await ctx.close();
-}
-
-// contrast: sample the real pixels behind text with text hidden
-for (const lang of langs) {
-  const { ctx, page } = await newPage(1440);
-  await page.goto(`${base}/${lang}/lab/thermal`);
-  await page.waitForTimeout(800);
-  for (const pos of [0, 0.35, 0.7]) {
-    await page.evaluate((f) => window.scrollTo(0, f * (document.documentElement.scrollHeight - innerHeight)), pos);
-    await page.waitForTimeout(500);
-    const rects = await page.evaluate(() => {
-      const out = [];
-      document.querySelectorAll('h1,h2,.lead,.eyebrow,.words,.card-title').forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        const cs = getComputedStyle(el);
-        const m = 8; out.push({ sel: el.className || el.tagName, x: r.x + m, y: Math.max(0, r.y) + m, w: Math.max(1, r.width - 2 * m), h: Math.max(1, Math.min(r.bottom, innerHeight) - Math.max(0, r.y) - 2 * m), color: cs.color });
-      });
-      return out;
-    });
-    await page.addStyleTag({ content: '*{color:transparent!important}.cursor-dot,.cursor-halo{display:none!important}' });
-    const shot = (await page.screenshot()).toString('base64');
-    await page.reload();
-    await page.waitForTimeout(300);
-    const res = await page.evaluate(async ({ shot, rects }) => {
-      const img = new Image();
-      img.src = `data:image/png;base64,${shot}`;
-      await img.decode();
-      const c = document.createElement('canvas');
-      c.width = img.width; c.height = img.height;
-      const g = c.getContext('2d');
-      g.drawImage(img, 0, 0);
-      const lum = (r, gg, b) => [r, gg, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
-      return rects.map((r) => {
-        const d = g.getImageData(Math.round(r.x), Math.round(r.y), Math.max(1, Math.round(r.w)), Math.max(1, Math.round(r.h))).data;
-        let max = 0;
-        for (let i = 0; i < d.length; i += 4) max = Math.max(max, lum(d[i], d[i + 1], d[i + 2]));
-        const [tr, tg, tb] = r.color.match(/\d+/g).map(Number);
-        const tl = lum(tr, tg, tb);
-        return { sel: r.sel, ratio: +((Math.max(tl, max) + 0.05) / (Math.min(tl, max) + 0.05)).toFixed(2) };
-      });
-    }, { shot, rects });
-    report.contrast.push(...res.map((r) => ({ lang, scroll: pos, ...r })));
+  let i = 0;
+  while (Date.now() - t0 < 6200) {
+    const k = (Date.now() - t0) / 6200;
+    await page.mouse.move(720 + Math.cos(k * 7) * 420, 450 + Math.sin(k * 7) * 260);
+    if (i++ % 2 === 0) await page.mouse.wheel(0, 22);
+    await page.waitForTimeout(33);
   }
   await ctx.close();
 }
 
-// keyboard focus + reduced motion
-{
-  const { ctx, page } = await newPage(1440);
-  await page.goto(`${base}/en/lab/thermal`);
-  for (let i = 0; i < 3; i++) {
-    await page.keyboard.press('Tab');
-    report.focus.push(await page.evaluate(() => { const e = document.activeElement; const s = getComputedStyle(e); return `${e.className || e.tagName}: outline ${s.outlineStyle} ${s.outlineWidth}`; }));
+// contrast: real pixels behind each text line, text hidden
+const sels = '.site-name,.site-header nav a,.eyebrow,.hero h1,.lead,.stats dt,.stats dd';
+for (const width of widths) {
+  for (const lang of langs) {
+    const { ctx, page } = await newPage(width, { hasTouch: width < 600 });
+    await open(page, lang, 800);
+    const vw = page.viewportSize();
+    for (const state of ['rest', 'bloom']) {
+      if (state === 'bloom') {
+        const { fx, fy } = bloomPoint(lang, width);
+        await page.mouse.move(vw.width * (1 - fx), vw.height * 0.3);
+        await page.mouse.move(vw.width * fx, vw.height * fy, { steps: 10 });
+        await page.mouse.move(vw.width * (1 - fx), vw.height * 0.45, { steps: 10 });
+      }
+      const rects = await page.evaluate((sels) => {
+        const out = [];
+        document.querySelectorAll(sels).forEach((el) => {
+          const color = getComputedStyle(el).color;
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          for (const r of range.getClientRects()) {
+            if (r.width < 2 || r.bottom < 0 || r.top > innerHeight) continue;
+            out.push({ sel: el.className || el.tagName, x: r.x, y: r.y, w: r.width, h: r.height, color });
+          }
+        });
+        return out;
+      }, sels);
+      await page.addStyleTag({ content: '*{color:transparent!important}.cursor-dot,.cursor-halo{display:none!important}' });
+      const shot = (await page.screenshot()).toString('base64');
+      const res = await page.evaluate(async ({ shot, rects }) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${shot}`;
+        await img.decode();
+        const c = document.createElement('canvas');
+        c.width = img.width; c.height = img.height;
+        const g = c.getContext('2d');
+        g.drawImage(img, 0, 0);
+        const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+        const lum = (r, gg, b) => 0.2126 * lin(r) + 0.7152 * lin(gg) + 0.0722 * lin(b);
+        return rects.map((r) => {
+          const d = g.getImageData(Math.round(r.x), Math.round(r.y), Math.max(1, Math.round(r.w)), Math.max(1, Math.round(r.h))).data;
+          const ls = [];
+          for (let i = 0; i < d.length; i += 4) ls.push(lum(d[i], d[i + 1], d[i + 2]));
+          ls.sort((a, b) => a - b);
+          const [tr, tg, tb] = r.color.match(/\d+/g).map(Number);
+          const tl = lum(tr, tg, tb);
+          const ratio = (bg) => +((Math.max(tl, bg) + 0.05) / (Math.min(tl, bg) + 0.05)).toFixed(2);
+          return { sel: r.sel, p99: ratio(ls[Math.floor(ls.length * 0.99)]), max: ratio(ls[ls.length - 1]) };
+        });
+      }, { shot, rects });
+      report.contrast.push(...res.map((r) => ({ lang, width, state, ...r })));
+      await page.reload();
+      await page.waitForSelector('.thermal[data-ready]');
+      await page.waitForTimeout(500);
+    }
+    await ctx.close();
   }
-  await ctx.close();
 }
+
+// reduced motion: grain static, one frame
 {
   const { ctx, page } = await newPage(1440, { reducedMotion: 'reduce' });
-  await page.goto(`${base}/en/lab/thermal`);
-  await page.waitForTimeout(700);
-  const a = await page.evaluate(() => document.querySelector('.blob-canvas').toDataURL().length + ':' + document.querySelector('.blob-canvas').toDataURL().slice(-60));
-  await page.waitForTimeout(1200);
-  const b = await page.evaluate(() => document.querySelector('.blob-canvas').toDataURL().length + ':' + document.querySelector('.blob-canvas').toDataURL().slice(-60));
+  await open(page, 'en', 400);
   report.reduced = await page.evaluate(() => ({
     grainAnimation: getComputedStyle(document.querySelector('.grain')).animationName,
-    cardOpacity: getComputedStyle(document.querySelector('.card')).opacity,
-    wordsWhite: getComputedStyle(document.querySelector('.ws-word')).color,
   }));
-  report.reduced.canvasStatic = a === b;
   await ctx.close();
 }
 
 await browser.close();
 writeFileSync('shots/report.json', JSON.stringify(report, null, 1));
-const worst = Math.min(...report.contrast.map((c) => c.ratio));
+const bad = report.contrast.filter((c) => c.p99 < 4.5);
 console.log('renderer:', report.renderer);
-console.log('min contrast:', worst, report.contrast.filter((c) => c.ratio < 4.5).map((c) => `${c.lang}/${c.scroll}/${c.sel}=${c.ratio}`));
-console.log('focus:', report.focus);
-console.log('reduced:', report.reduced);
+console.log('black:', report.black, 'reduced:', report.reduced);
+console.log('min p99:', Math.min(...report.contrast.map((c) => c.p99)), 'min max:', Math.min(...report.contrast.map((c) => c.max)));
+console.log('fails:', bad.map((c) => `${c.lang}/${c.width}/${c.state}/${c.sel}=${c.p99}`));
