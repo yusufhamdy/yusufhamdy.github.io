@@ -1,6 +1,6 @@
 export function initWordScroll() {
   document.querySelectorAll<HTMLElement>('[data-wordscroll]').forEach((el) => {
-    const words = (el.textContent ?? '').trim().split(/\s+/);
+    const words = (el.textContent ?? '').trim().match(/«[^»]*»|\S+/g) ?? [];
     el.textContent = '';
     const spans = words.map((word, i) => {
       const span = document.createElement('span');

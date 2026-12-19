@@ -73,3 +73,7 @@ main { position: relative; z-index: 2; padding-inline: var(--gutter); }
 
 .lv { display: contents; }
 html[lang="en"] .lv[data-lang="ar"], html[lang="ar"] .lv[data-lang="en"] { display: none; }
+
+[data-wordscroll] .ws-word {
+  color: color-mix(in srgb, var(--ws-to, #fff) calc(var(--p, 0) * 100%), #77706f);
+}
