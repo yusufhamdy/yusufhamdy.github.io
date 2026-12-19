@@ -1,7 +1,7 @@
 # Portfolio — Yusuf Hamdy
 
 Owner: Yusuf Hamdy.
-Positioning: «ببني المنتج، وبعمل المحتوى اللي بيجيب الناس له» / "I build the product — and the content that brings people to it."
+Positioning: «بعمل المنتج، وبعمل المحتوى اللي بيشد الناس ليه.» / "I make the product — and the content that pulls people to it."
 
 ## Token and agent economy (binding for the whole project)
 - No subagents unless a step truly needs parallel work. Then at most 1, haiku for search/reading, stopped at 60k tokens.
@@ -21,7 +21,7 @@ Routes: `/ar` (RTL, default) and `/en` (LTR). The language switch keeps the same
 ## Visual rules
 - No AI-generated images, logos, icons or banners. No stock "AI look" gradients or glows beyond the approved thermal background and cursor halo.
 - Real screenshots and real frames only.
-- Palette: bg #070707, violet #3F2D5A, magenta #8E3056, coral #B66152, orange #BA6F43, ice #8A9AA0, core #C8B3B3.
+- Background is plain #070707 with fine film grain. Color appears only in the single thermal blob and the cursor halo. Blob ramp by facing value (0 = grazing edge, 1 = facing camera): #E08A4E, #D56A4E, #AD3A6C, #6D4A7E, #9FB6BD, #D6DDE0, #F2E4E6.
 
 ## Skills
 - ui-ux-pro-max and design-system for accessibility, responsive, performance and tokens. brand for a short identity guide later.
@@ -36,6 +36,9 @@ Text contrast at least 4.5:1, visible keyboard focus, alt text, `prefers-reduced
 Mobile-first, lazy media, no layout shift. The shader never blocks the main thread (half resolution, paused when hidden, lighter on low-end devices).
 
 ## Arabic
+Tone: realistic, natural Egyptian colloquial. No formal Arabic, no marketing language.
+Digits: Western digits (0-9) everywhere, Arabic pages included («تحدّي 20 يوم», «اليوم 4»).
+Fonts: IBM Plex Sans (Latin) + IBM Plex Sans Arabic, self-hosted in `public/fonts`, weights 400/500/700 only.
 RTL with logical CSS properties only (inline-start/end, margin-inline, etc.). Fonts must cover Arabic and Latin.
 
 ## Git

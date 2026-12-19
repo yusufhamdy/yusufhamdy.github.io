@@ -1,20 +1,47 @@
 {
   "asOf": "2026-12-18",
-  "owner": { "name_ar": "يوسف حمدي", "name_en": "Yusuf Hamdy" },
+  "owner": {
+    "name_ar": "يوسف حمدي",
+    "name_en": "Yusuf Hamdy"
+  },
   "positioning": {
-    "ar": "ببني المنتج، وبعمل المحتوى اللي بيجيب الناس له",
-    "en": "I build the product — and the content that brings people to it."
+    "ar": "بعمل المنتج، وبعمل المحتوى اللي بيشد الناس ليه.",
+    "en": "I make the product — and the content that pulls people to it."
   },
   "accounts": [
-    { "platform": "TikTok", "metric_ar": "متابع", "metric_en": "followers", "value": "15.1K", "asOf": "2026-12-18" },
-    { "platform": "TikTok", "metric_ar": "إعجاب", "metric_en": "likes", "value": "206.5K", "asOf": "2026-12-18" },
-    { "platform": "Instagram", "metric_ar": "متابع", "metric_en": "followers", "value": "4,777", "asOf": "2026-12-18" },
-    { "platform": "YouTube", "metric_ar": "مشترك", "metric_en": "subscribers", "value": "2.32K", "asOf": "2026-12-18" }
+    {
+      "platform": "TikTok",
+      "metric_ar": "متابع",
+      "metric_en": "followers",
+      "value": "15.1K",
+      "asOf": "2026-12-18"
+    },
+    {
+      "platform": "TikTok",
+      "metric_ar": "إعجاب",
+      "metric_en": "likes",
+      "value": "206.5K",
+      "asOf": "2026-12-18"
+    },
+    {
+      "platform": "Instagram",
+      "metric_ar": "متابع",
+      "metric_en": "followers",
+      "value": "4,777",
+      "asOf": "2026-12-18"
+    },
+    {
+      "platform": "YouTube",
+      "metric_ar": "مشترك",
+      "metric_en": "subscribers",
+      "value": "2.32K",
+      "asOf": "2026-12-18"
+    }
   ],
   "sections": {
     "hero": {
-      "title_ar": "ببني المنتج، وبعمل المحتوى اللي بيجيب الناس له",
-      "title_en": "I build the product — and the content that brings people to it.",
+      "title_ar": "بعمل المنتج، وبعمل المحتوى اللي بيشد الناس ليه.",
+      "title_en": "I make the product — and the content that pulls people to it.",
       "intro_ar": "",
       "intro_en": "",
       "achievements": []
@@ -28,12 +55,38 @@
       "challenge": {
         "days": "1-20",
         "asOf": "2026-12-18",
-        "views": { "tiktok": "1.10M", "instagram": "43K", "youtube": "40K", "total": "1.19M" }
+        "views": {
+          "tiktok": "1.10M",
+          "instagram": "43K",
+          "youtube": "40K",
+          "total": "1.19M"
+        }
       },
       "achievements": [
-        { "title_ar": "اليوم ٤ «الماعون»", "title_en": "Day 4 «الماعون»", "value": "TikTok 705.9K · Instagram 4,254 · YouTube 2.4K", "date": "2026-12-18", "link": "", "image": "" },
-        { "title_ar": "اليوم ٧ «همزة لمزة»", "title_en": "Day 7 «همزة لمزة»", "value": "TikTok 117.9K · Instagram 2,781 · YouTube 1.6K", "date": "2026-12-18", "link": "", "image": "" },
-        { "title_ar": "اليوم ١٦ «دساها»", "title_en": "Day 16 «دساها»", "value": "TikTok 114.5K · Instagram 2,341 · YouTube 2.2K", "date": "2026-12-18", "link": "", "image": "" }
+        {
+          "title_ar": "اليوم 4 «الماعون»",
+          "title_en": "Day 4 «الماعون»",
+          "value": "TikTok 705.9K · Instagram 4,254 · YouTube 2.4K",
+          "date": "2026-12-18",
+          "link": "",
+          "image": ""
+        },
+        {
+          "title_ar": "اليوم 7 «همزة لمزة»",
+          "title_en": "Day 7 «همزة لمزة»",
+          "value": "TikTok 117.9K · Instagram 2,781 · YouTube 1.6K",
+          "date": "2026-12-18",
+          "link": "",
+          "image": ""
+        },
+        {
+          "title_ar": "اليوم 16 «دساها»",
+          "title_en": "Day 16 «دساها»",
+          "value": "TikTok 114.5K · Instagram 2,341 · YouTube 2.2K",
+          "date": "2026-12-18",
+          "link": "",
+          "image": ""
+        }
       ]
     },
     "hifz": {
@@ -42,9 +95,30 @@
       "intro_ar": "",
       "intro_en": "",
       "achievements": [
-        { "title_ar": "٥ أسرار لحفظ القرآن كاملًا بإتقان | تجربتي الشخصية", "title_en": "5 secrets to memorizing the whole Quran with mastery | my personal experience", "value": "59,956 views (YouTube)", "date": "2026-12-18", "link": "https://youtu.be/6kpnoiM8zgI", "image": "" },
-        { "title_ar": "مقطع طريقة الحفظ من الفيديو الطويل (ريلز إنستجرام)", "title_en": "Memorization-method clip from the long video (Instagram reel)", "value": "98K views", "date": "2026-12-18", "link": "", "image": "" },
-        { "title_ar": "طريقة حفظ البينة (بعد حلقة البينة في التحدي)", "title_en": "How to memorize Al-Bayyina (after the challenge's Al-Bayyina episode)", "value": "TikTok 15.3K · Instagram 6,027", "date": "2026-12-18", "link": "", "image": "" }
+        {
+          "title_ar": "5 أسرار لحفظ القرآن كاملًا بإتقان | تجربتي الشخصية",
+          "title_en": "5 secrets to memorizing the whole Quran with mastery | my personal experience",
+          "value": "59,956 views (YouTube)",
+          "date": "2026-12-18",
+          "link": "https://youtu.be/6kpnoiM8zgI",
+          "image": ""
+        },
+        {
+          "title_ar": "مقطع طريقة الحفظ من الفيديو الطويل (ريلز إنستجرام)",
+          "title_en": "Memorization-method clip from the long video (Instagram reel)",
+          "value": "98K views",
+          "date": "2026-12-18",
+          "link": "",
+          "image": ""
+        },
+        {
+          "title_ar": "طريقة حفظ البينة (بعد حلقة البينة في التحدي)",
+          "title_en": "How to memorize Al-Bayyina (after the challenge's Al-Bayyina episode)",
+          "value": "TikTok 15.3K · Instagram 6,027",
+          "date": "2026-12-18",
+          "link": "",
+          "image": ""
+        }
       ]
     },
     "web": {
@@ -53,16 +127,68 @@
       "intro_ar": "دبلومة الفرونت إند من Route Academy.",
       "intro_en": "Route Academy front-end diploma.",
       "achievements": [
-        { "title_ar": "freshcart — React، Vite، Tailwind، Route E-commerce API", "title_en": "freshcart — React, Vite, Tailwind, Route E-commerce API", "value": "", "date": "", "link": "https://freshcart-fcis3.vercel.app", "image": "" },
-        { "title_ar": "adasa-blog — React، React Router", "title_en": "adasa-blog — React, React Router", "value": "", "date": "", "link": "https://yusufhamdy.github.io/adasa-blog/", "image": "" },
-        { "title_ar": "mudabbir — لوحة مالية عربية RTL (HTML/CSS)", "title_en": "mudabbir — Arabic RTL finance dashboard (HTML/CSS)", "value": "", "date": "", "link": "https://yusufhamdy.github.io/mudabbir/", "image": "" },
-        { "title_ar": "ContactHub — CRUD بـ JavaScript و localStorage", "title_en": "ContactHub — vanilla JS CRUD, localStorage", "value": "", "date": "", "link": "https://yusufhamdy.github.io/ContactHub/", "image": "" }
+        {
+          "title_ar": "freshcart — React، Vite، Tailwind، Route E-commerce API",
+          "title_en": "freshcart — React, Vite, Tailwind, Route E-commerce API",
+          "value": "",
+          "date": "",
+          "link": "https://freshcart-fcis3.vercel.app",
+          "image": ""
+        },
+        {
+          "title_ar": "adasa-blog — React، React Router",
+          "title_en": "adasa-blog — React, React Router",
+          "value": "",
+          "date": "",
+          "link": "https://yusufhamdy.github.io/adasa-blog/",
+          "image": ""
+        },
+        {
+          "title_ar": "mudabbir — لوحة مالية عربية RTL (HTML/CSS)",
+          "title_en": "mudabbir — Arabic RTL finance dashboard (HTML/CSS)",
+          "value": "",
+          "date": "",
+          "link": "https://yusufhamdy.github.io/mudabbir/",
+          "image": ""
+        },
+        {
+          "title_ar": "ContactHub — CRUD بـ JavaScript و localStorage",
+          "title_en": "ContactHub — vanilla JS CRUD, localStorage",
+          "value": "",
+          "date": "",
+          "link": "https://yusufhamdy.github.io/ContactHub/",
+          "image": ""
+        }
       ]
     },
-    "motion": { "title_ar": "موشن", "title_en": "Motion", "intro_ar": "", "intro_en": "", "achievements": [] },
-    "design": { "title_ar": "تصميم", "title_en": "Design", "intro_ar": "", "intro_en": "", "achievements": [] },
-    "skills": { "title_ar": "المهارات", "title_en": "Skills", "intro_ar": "", "intro_en": "", "achievements": [] },
-    "process": { "title_ar": "طريقة الشغل", "title_en": "Process", "intro_ar": "", "intro_en": "", "achievements": [] },
+    "motion": {
+      "title_ar": "موشن",
+      "title_en": "Motion",
+      "intro_ar": "",
+      "intro_en": "",
+      "achievements": []
+    },
+    "design": {
+      "title_ar": "تصميم",
+      "title_en": "Design",
+      "intro_ar": "",
+      "intro_en": "",
+      "achievements": []
+    },
+    "skills": {
+      "title_ar": "المهارات",
+      "title_en": "Skills",
+      "intro_ar": "",
+      "intro_en": "",
+      "achievements": []
+    },
+    "process": {
+      "title_ar": "طريقة الشغل",
+      "title_en": "Process",
+      "intro_ar": "",
+      "intro_en": "",
+      "achievements": []
+    },
     "contact": {
       "title_ar": "تواصل",
       "title_en": "Contact",

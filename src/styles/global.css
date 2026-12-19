@@ -1,3 +1,4 @@
+@import "./fonts.css";
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -10,7 +11,7 @@ body {
   font: 400 var(--fs-body) / 1.7 var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: var(--font-display); margin: 0; font-weight: 600; line-height: 1.15; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; font-weight: 700; line-height: 1.15; }
 h1 { font-size: var(--fs-hero); }
 h2 { font-size: var(--fs-title); }
 p { margin: 0; max-inline-size: var(--measure); }

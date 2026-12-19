@@ -26,8 +26,8 @@
   --measure: 62ch;
   --gutter: clamp(1rem, 4vw, 3rem);
 
-  --font-display: system-ui, "Segoe UI", Tahoma, sans-serif;
-  --font-body: system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
 
   --fs-hero: clamp(2.4rem, 7vw, 5.5rem);
   --fs-title: clamp(1.6rem, 3.6vw, 2.6rem);

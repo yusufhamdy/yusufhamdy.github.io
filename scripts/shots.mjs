@@ -3,7 +3,6 @@ import { writeFileSync } from 'node:fs';
 
 const base = 'http://localhost:4321';
 const widths = [1440, 390];
-const pages = ['lab/thermal', 'lab/type'];
 const langs = ['ar', 'en'];
 const report = { renderer: '', contrast: [], focus: [], reduced: {} };
 
@@ -25,38 +24,59 @@ async function newPage(width, opts = {}) {
   return { ctx, page: await ctx.newPage() };
 }
 
-// fallback image from the shader's own static frame
+// static fallback PNG: the shader's own frame, rendered large
 {
-  const { ctx, page } = await newPage(1440, { reducedMotion: 'reduce' });
-  await page.goto(`${base}/ar/lab/thermal`);
-  await page.waitForSelector('canvas[data-ready]');
+  const { ctx, page } = await newPage(2880, { reducedMotion: 'reduce' });
+  await page.goto(`${base}/en/lab/thermal`);
+  await page.waitForSelector('.blob-stage[data-ready]');
   report.renderer = await rendererOf(page);
-  const url = await page.evaluate(() => document.querySelector('canvas').toDataURL('image/jpeg', 0.82));
-  writeFileSync('public/thermal-fallback.jpg', Buffer.from(url.split(',')[1], 'base64'));
+  const url = await page.evaluate(() => document.querySelector('.blob-canvas').toDataURL('image/png'));
+  writeFileSync('public/thermal-blob.png', Buffer.from(url.split(',')[1], 'base64'));
   await ctx.close();
 }
 
+const blobCenter = (page) => page.evaluate(() => {
+  const r = document.querySelector('.blob-stage').getBoundingClientRect();
+  return { x: r.x + r.width / 2, y: r.y + r.height / 2, radius: r.width / 3.2 };
+});
+
 for (const width of widths) {
   for (const lang of langs) {
-    for (const p of pages) {
-      const { ctx, page } = await newPage(width, { hasTouch: width < 600 });
-      await page.goto(`${base}/${lang}/${p}`);
-      await page.waitForTimeout(800);
-      const name = `shots/${p.replace('/', '-')}-${lang}-${width}`;
-      if (p === 'lab/type') {
-        await page.screenshot({ path: `${name}.png`, fullPage: true });
-      } else {
-        await page.mouse.move(width / 2, 300);
-        await page.mouse.move(width / 2 + 120, 340, { steps: 6 });
-        await page.waitForTimeout(250);
-        await page.screenshot({ path: `${name}-top.png` });
-        await page.evaluate(() => window.scrollTo(0, document.querySelector('.cards-block').offsetTop - 80));
-        await page.waitForTimeout(2200);
-        await page.screenshot({ path: `${name}-cards.png` });
-      }
-      await ctx.close();
-    }
+    const { ctx, page } = await newPage(width, { hasTouch: width < 600 });
+    await page.goto(`${base}/${lang}/lab/thermal`);
+    await page.waitForTimeout(1200);
+    const name = `shots/thermal-${lang}-${width}`;
+    await page.screenshot({ path: `${name}-rest.png` });
+    const c = await blobCenter(page);
+    await page.mouse.move(c.x - c.radius * 3.4, c.y - c.radius * 2.4);
+    await page.mouse.move(c.x - c.radius * 1.5, c.y - c.radius * 1.1, { steps: 12 });
+    await page.waitForTimeout(1400);
+    await page.screenshot({ path: `${name}-pointer.png` });
+    await page.mouse.move(5, 5);
+    await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2));
+    await page.waitForTimeout(1800);
+    await page.screenshot({ path: `${name}-scroll50.png` });
+    await ctx.close();
   }
+}
+
+// 6 s recording, desktop /en
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: 'shots/video', size: { width: 1440, height: 900 } } });
+  const page = await ctx.newPage();
+  await page.goto(`${base}/en/lab/thermal`);
+  await page.waitForTimeout(1000);
+  const c = await blobCenter(page);
+  const t0 = Date.now();
+  while (Date.now() - t0 < 6000) {
+    const k = (Date.now() - t0) / 6000;
+    const ang = -2.6 + k * 7.2;
+    const reach = c.radius * (3.4 - 2.2 * Math.sin(k * Math.PI));
+    await page.mouse.move(c.x + Math.cos(ang) * reach, c.y + Math.sin(ang) * reach);
+    await page.waitForTimeout(16);
+  }
+  await page.waitForTimeout(300);
+  await ctx.close();
 }
 
 // contrast: sample the real pixels behind text with text hidden
@@ -118,9 +138,9 @@ for (const lang of langs) {
   const { ctx, page } = await newPage(1440, { reducedMotion: 'reduce' });
   await page.goto(`${base}/en/lab/thermal`);
   await page.waitForTimeout(700);
-  const a = await page.evaluate(() => document.querySelector('canvas').toDataURL().length + ':' + document.querySelector('canvas').toDataURL().slice(-60));
+  const a = await page.evaluate(() => document.querySelector('.blob-canvas').toDataURL().length + ':' + document.querySelector('.blob-canvas').toDataURL().slice(-60));
   await page.waitForTimeout(1200);
-  const b = await page.evaluate(() => document.querySelector('canvas').toDataURL().length + ':' + document.querySelector('canvas').toDataURL().slice(-60));
+  const b = await page.evaluate(() => document.querySelector('.blob-canvas').toDataURL().length + ':' + document.querySelector('.blob-canvas').toDataURL().slice(-60));
   report.reduced = await page.evaluate(() => ({
     grainAnimation: getComputedStyle(document.querySelector('.grain')).animationName,
     cardOpacity: getComputedStyle(document.querySelector('.card')).opacity,

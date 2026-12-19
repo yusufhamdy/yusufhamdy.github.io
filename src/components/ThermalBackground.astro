@@ -1,24 +1,18 @@
 ---
 ---
 <div class="thermal" aria-hidden="true">
-  <canvas class="thermal-canvas"></canvas>
+  <div class="blob-stage"><canvas class="blob-canvas"></canvas></div>
   <div class="grain"></div>
 </div>
 
 <style is:global>
-  .thermal {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: #070707 url("/thermal-fallback.jpg") center / cover no-repeat;
-  }
-  .thermal-canvas { inline-size: 100%; block-size: 100%; display: block; image-rendering: auto; }
+  .thermal { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: #070707; overflow: hidden; }
+  .blob-stage { position: absolute; transform-origin: center; will-change: transform, opacity; }
+  .blob-canvas { inline-size: 100%; block-size: 100%; display: block; }
   .grain {
     position: absolute;
     inset: -50%;
-    opacity: 0.09;
-    mix-blend-mode: overlay;
+    opacity: 0.1;
     background-size: 220px 220px;
     animation: grain 0.8s steps(6) infinite;
   }
@@ -37,7 +31,8 @@
   import { initThermal } from '../scripts/thermal';
 
   const root = document.querySelector<HTMLElement>('.thermal')!;
-  const canvas = root.querySelector<HTMLCanvasElement>('.thermal-canvas')!;
+  const stage = root.querySelector<HTMLElement>('.blob-stage')!;
+  const canvas = root.querySelector<HTMLCanvasElement>('.blob-canvas')!;
   const grain = root.querySelector<HTMLElement>('.grain')!;
 
   const noise = document.createElement('canvas');
@@ -45,12 +40,17 @@
   const ctx = noise.getContext('2d')!;
   const image = ctx.createImageData(220, 220);
   for (let i = 0; i < image.data.length; i += 4) {
-    const v = Math.random() * 255;
-    image.data.set([v, v, v, 255], i);
+    image.data.set([255, 255, 255, Math.random() * 255], i);
   }
   ctx.putImageData(image, 0, 0);
   grain.style.backgroundImage = `url(${noise.toDataURL('image/png')})`;
 
-  if (!initThermal(canvas)) canvas.remove();
-  else canvas.dataset.ready = 'true';
+  const ok = initThermal({
+    stage,
+    canvas,
+    anchor: document.querySelector<HTMLElement>('[data-thermal-anchor]'),
+    rtl: document.documentElement.dir === 'rtl',
+    fallbackSrc: '/thermal-blob.png',
+  });
+  if (ok) stage.dataset.ready = 'true';
 </script>

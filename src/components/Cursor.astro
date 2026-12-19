@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 <div class="cursor-dot" aria-hidden="true" data-label={t(lang).view}><span class="cursor-label"></span></div>
 
 <style is:global>
-  .cursor-halo, .cursor-dot { position: fixed; inset-block-start: 0; inset-inline-start: 0; pointer-events: none; opacity: 0; }
+  .cursor-halo, .cursor-dot { position: fixed; top: 0; left: 0; pointer-events: none; opacity: 0; }
   .cursor-halo {
     z-index: 1;
     inline-size: 360px;
@@ -31,7 +31,7 @@ const { lang } = Astro.props;
   }
   .cursor-dot.is-visible { opacity: 1; }
   .cursor-dot.is-active { inline-size: 64px; block-size: 64px; }
-  .cursor-label { font-size: 0.75rem; font-weight: 600; color: #070707; opacity: 0; transition: opacity 0.3s 0.1s; }
+  .cursor-label { font-size: 0.75rem; font-weight: 500; color: #070707; opacity: 0; transition: opacity 0.3s 0.1s; }
   .cursor-dot.is-active .cursor-label { opacity: 1; }
   .has-cursor, .has-cursor a, .has-cursor button, .has-cursor [data-cursor] { cursor: none; }
 </style>

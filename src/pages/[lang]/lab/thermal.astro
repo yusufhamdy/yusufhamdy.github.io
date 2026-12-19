@@ -33,7 +33,7 @@ const cards = [1, 2, 3, 4, 5, 6];
   <ThermalBackground slot="background" />
   <Cursor lang={lang} />
 
-  <section class="calm hero-block">
+  <section class="calm hero-block" data-thermal-anchor>
     <p class="eyebrow">{copy.eyebrow}</p>
     <h1>{copy.h1}</h1>
     <p class="lead">{copy.lead}</p>
@@ -63,10 +63,12 @@ const cards = [1, 2, 3, 4, 5, 6];
 
 <style>
   .hero-block { margin-block: var(--space-6) var(--space-7); display: grid; gap: var(--space-3); }
+  @media (max-width: 699px) { .hero-block { margin-block-start: calc(64vw + 2.5rem); } }
+  @media (min-width: 900px) { .hero-block { max-inline-size: 50%; } }
   .lead { color: var(--text-dim); }
   .words-block { min-block-size: 120vh; display: grid; align-content: center; margin-block-end: var(--space-6); }
   .words {
-    font: 600 clamp(1.6rem, 4.4vw, 3.2rem) / 1.4 var(--font-display);
+    font: 700 clamp(1.6rem, 4.4vw, 3.2rem) / 1.4 var(--font-display);
     max-inline-size: 28ch;
     background: rgb(7 7 7 / 0.94);
     padding: var(--space-4) var(--space-5);
@@ -90,7 +92,7 @@ const cards = [1, 2, 3, 4, 5, 6];
     display: grid;
     place-items: end start;
     padding: var(--space-4);
-    font: 600 3rem / 1 var(--font-display);
+    font: 700 3rem / 1 var(--font-display);
     color: rgb(243 238 237 / 0.85);
     opacity: 0;
     transform: scale(1.08);
