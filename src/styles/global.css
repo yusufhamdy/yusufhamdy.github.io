@@ -70,3 +70,6 @@ main { position: relative; z-index: 2; padding-inline: var(--gutter); }
   .js [data-reveal], .js [data-reveal] img { opacity: 1; transform: none; }
   .js [data-reveal] .media { clip-path: inset(0); }
 }
+
+.lv { display: contents; }
+html[lang="en"] .lv[data-lang="ar"], html[lang="ar"] .lv[data-lang="en"] { display: none; }

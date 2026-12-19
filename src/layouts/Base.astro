@@ -9,13 +9,14 @@ const origin = Astro.site!.origin;
 const pageUrl = (l: Lang) => `${origin}/${l}/${path ? `${path}/` : ''}`;
 const ogLocale = { ar: 'ar_EG', en: 'en_US' } as const;
 const imageUrl = image ? `${origin}${image}` : undefined;
-const other = otherLang(lang);
-const switchHref = `/${other}${path ? `/${path}` : ''}`;
+const langScript = "(function(){var en=location.pathname.indexOf('/en')===0,d=document.documentElement;d.lang=en?'en':'ar';d.dir=en?'ltr':'rtl'})()";
+const headerLangs: Lang[] = standalone ? ['ar', 'en'] : [lang];
 ---
 <!doctype html>
 <html lang={lang} dir={dir(lang)}>
   <head>
     <meta charset="utf-8" />
+    {standalone && <script is:inline set:html={langScript} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070707" />
     <meta name="robots" content="noindex" />
@@ -52,16 +53,20 @@ const switchHref = `/${other}${path ? `/${path}` : ''}`;
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">{t(lang).skip}</a>
-    <header class="site-header">
-      <a class="site-name" href={`/${lang}`}>{pick(site.owner, 'name', lang)}</a>
-      <nav aria-label={t(lang).menu}>
-        <ul>
-          {site.nav.map((item) => <li><a href={`/${lang}#${item.href}`}>{pick(item, 'label', lang)}</a></li>)}
-          <li><a class="lang-switch" href={switchHref} hreflang={other} lang={other}>{t(lang).switchTo}</a></li>
-        </ul>
-      </nav>
-    </header>
+    {headerLangs.map((l) => (
+      <div class="lv" data-lang={l} lang={l} dir={dir(l)}>
+        <a class="skip-link" href="#main">{t(l).skip}</a>
+        <header class="site-header">
+          <a class="site-name" href={`/${l}`}>{pick(site.owner, 'name', l)}</a>
+          <nav aria-label={t(l).menu}>
+            <ul>
+              {site.nav.map((item) => <li><a href={`/${l}#${item.href}`}>{pick(item, 'label', l)}</a></li>)}
+              <li><a class="lang-switch" href={`/${otherLang(l)}${path ? `/${path}` : ''}`} hreflang={otherLang(l)} lang={otherLang(l)}>{t(l).switchTo}</a></li>
+            </ul>
+          </nav>
+        </header>
+      </div>
+    ))}
     <slot name="background" />
     <main id="main"><slot /></main>
   </body>

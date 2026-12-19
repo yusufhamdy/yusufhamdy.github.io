@@ -16,20 +16,12 @@ const { not_found: notFound } = site.meta;
       </div>
     ))}
   </section>
-  <script>
-    const lang = location.pathname.startsWith('/en') ? 'en' : 'ar';
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.querySelectorAll<HTMLElement>('.nf .block').forEach((block) => {
-      block.hidden = block.dataset.lang !== lang;
-    });
-  </script>
 </Base>
 
 <style>
   .nf { min-block-size: 70svh; display: grid; align-content: center; gap: var(--space-5); padding-inline: var(--gutter); }
   .block { display: grid; gap: var(--space-3); justify-items: start; }
-  .block[hidden] { display: none; }
+  :global(html[lang="en"] .block[data-lang="ar"]), :global(html[lang="ar"] .block[data-lang="en"]) { display: none; }
   h1 { font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.3; }
   a { font-size: var(--fs-small); }
 </style>
