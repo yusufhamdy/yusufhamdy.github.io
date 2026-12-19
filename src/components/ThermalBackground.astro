@@ -1,6 +1,10 @@
 ---
 ---
 <div class="thermal" aria-hidden="true">
+  <picture>
+    <source media="(max-aspect-ratio: 9/10)" srcset="/bg-fallback-mobile.jpg" />
+    <img class="bg-fallback" src="/bg-fallback-desktop.jpg" alt="" width="1440" height="900" decoding="async" />
+  </picture>
   <canvas class="bg-canvas"></canvas>
   <div class="grain grain-soft"></div>
   <div class="grain grain-dark"></div>
@@ -10,6 +14,9 @@
   .thermal { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: #070707; overflow: hidden; }
   .bg-canvas, .bg-fallback { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; }
   .bg-fallback { object-fit: cover; }
+  .bg-canvas { opacity: 0; transition: opacity 0.9s ease; }
+  .thermal[data-ready] .bg-canvas { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .bg-canvas { transition: none; } }
   html[dir="ltr"] .bg-fallback { transform: scaleX(-1); }
   .grain {
     position: absolute;
@@ -65,17 +72,16 @@
   whenIdle(() => {
     root.querySelector<HTMLElement>('.grain-dark')!.style.backgroundImage = noiseUrl(false);
   });
-  whenIdle(async () => {
+  const startShader = async () => {
     const ok = await initBackground({ canvas, rtl: document.documentElement.dir === 'rtl' });
-    if (ok) {
-      root.dataset.ready = 'true';
-    } else {
+    if (!ok) {
       canvas.remove();
-      const img = new Image();
-      img.className = 'bg-fallback';
-      img.alt = '';
-      img.src = innerWidth / innerHeight < 0.9 ? '/bg-fallback-mobile.jpg' : '/bg-fallback-desktop.jpg';
-      root.prepend(img);
+      return;
     }
-  });
+    root.dataset.ready = 'true';
+    setTimeout(() => root.querySelector('picture')?.remove(), 1000);
+  };
+  const afterLoad = () => setTimeout(() => whenIdle(startShader), 3500);
+  if (document.readyState === 'complete') afterLoad();
+  else addEventListener('load', afterLoad, { once: true });
 </script>
