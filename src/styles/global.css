@@ -62,11 +62,11 @@ main { position: relative; z-index: 2; padding-inline: var(--gutter); }
 
 .js [data-reveal] { opacity: 0; transform: translateY(48px); transition: opacity 1.2s var(--ease-expo), transform 1.2s var(--ease-expo); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
-.js [data-reveal] .media, .js .media[data-reveal] { clip-path: inset(50% 0 50% 0); transition: clip-path 1.4s var(--ease-wipe); }
-.js [data-reveal].is-in .media, .js .media[data-reveal].is-in { clip-path: inset(0); }
+.js [data-reveal] .media { clip-path: inset(50% 0 50% 0); transition: clip-path 1.4s var(--ease-wipe); }
+.js [data-reveal].is-in .media { clip-path: inset(0); }
 .js [data-reveal] img { opacity: 0; transform: scale(1.08); transition: opacity 0.9s var(--ease-expo), transform 1.4s var(--ease-expo); }
 .js [data-reveal].is-in img { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal], .js [data-reveal] img { opacity: 1; transform: none; }
-  .js [data-reveal] .media, .js .media[data-reveal] { clip-path: inset(0); }
+  .js [data-reveal] .media { clip-path: inset(0); }
 }

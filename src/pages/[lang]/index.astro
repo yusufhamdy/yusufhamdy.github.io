@@ -49,9 +49,11 @@ const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
   <section class="sec" id="ghareeb">
     <SectionHead title={pick(ghareeb, 'title', lang)} number={ghareeb.number} />
     <div class="g-media">
-      <a class="g-site media" href={ghareeb.site} data-reveal>
-        <img src={ghareeb.image} width="1440" height="900" alt={lang === 'ar' ? 'صفحة موقع غريب القرآن الرئيسية' : 'The Ghareeb Al-Quran home page'} loading="lazy" decoding="async" />
-      </a>
+      <div class="g-site" data-reveal>
+        <a class="media" href={ghareeb.site}>
+          <img src={ghareeb.image} width="1440" height="900" alt={lang === 'ar' ? 'صفحة موقع غريب القرآن الرئيسية' : 'The Ghareeb Al-Quran home page'} loading="lazy" decoding="async" />
+        </a>
+      </div>
       <ul class="g-reels">
         {ghareeb.achievements.map((reel) => (
           <li data-reveal>
@@ -82,10 +84,11 @@ const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
     <ul class="cards">
       {content.achievements.map((card) => (
         <li data-reveal>
-          <div class="media" data-empty={card.image ? undefined : ''}>
-            {card.image && <img src={card.image} width="720" height="1280" alt="" loading="lazy" decoding="async" />}
+          <div class="media" data-preview>
+            <img src={card.image} width="720" height="1280" alt="" loading="lazy" decoding="async" />
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster={card.image} data-mp4={card.video_mp4} data-webm={card.video_webm}></video>
           </div>
-          <p class="cap"><span>{pick(card, 'title', lang)}</span><b>{card.total}</b></p>
+          <p class="cap"><span>{pick(card, 'title', lang)}</span><b>{card.total} {pick(content, 'views', lang)}</b></p>
         </li>
       ))}
     </ul>
@@ -117,9 +120,11 @@ const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
           <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
           <p class="links"><a href={p.code}>Code ↗</a><a href={p.live}>Live ↗</a></p>
         </div>
-        <a class="proj-media media" href={p.live} data-reveal>
-          <img src={p.image} width="1440" height="900" alt={`${pick(p, 'title', lang)} · desktop`} loading="lazy" decoding="async" />
-        </a>
+        <div class="proj-media" data-reveal>
+          <a class="media" href={p.live}>
+            <img src={p.image} width="1440" height="900" alt={`${pick(p, 'title', lang)} · desktop`} loading="lazy" decoding="async" />
+          </a>
+        </div>
       </article>
     ))}
   </section>
@@ -149,7 +154,9 @@ const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
 <script>
   import { initReveal } from '../../scripts/reveal';
   import { initWordScroll } from '../../scripts/wordscroll';
+  import { initPreviews } from '../../scripts/previews';
   initWordScroll();
+  initPreviews();
   initReveal();
 </script>
 
@@ -192,6 +199,7 @@ const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
   .media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
   .g-media { display: grid; gap: var(--space-3); }
   .g-site { aspect-ratio: 1440 / 900; }
+  .g-site > .media { block-size: 100%; }
   .g-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
   .g-reels .media { aspect-ratio: 9 / 16; }
   @media (min-width: 900px) {
@@ -210,13 +218,17 @@ const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
   .numbers dd { margin: 0; color: var(--text-dim); font-size: var(--fs-small); }
   .more { font-size: var(--fs-small); }
 
-  .cards { display: grid; gap: var(--space-5) var(--space-4); grid-template-columns: 1fr; }
-  @media (min-width: 900px) {
-    .cards { grid-template-columns: repeat(3, 1fr); align-items: start; }
-    .cards li:nth-child(3n + 2) { margin-block-start: 77px; }
+  .cards { display: grid; gap: var(--space-5) var(--space-4); grid-template-columns: 1fr; justify-items: center; }
+  .cards li { inline-size: 100%; max-inline-size: 280px; }
+  @media (min-width: 600px) {
+    .cards { grid-template-columns: repeat(2, 1fr); justify-items: stretch; align-items: start; }
+    .cards li { max-inline-size: none; }
+    .cards li:nth-child(2n) { margin-block-start: 77px; }
   }
-  .cards .media { aspect-ratio: 9 / 16; }
-  .cards .media[data-empty] { border: 1px solid var(--line); }
+  @media (min-width: 1100px) { .cards { grid-template-columns: repeat(4, 1fr); } }
+  .cards .media { position: relative; aspect-ratio: 9 / 16; }
+  .cards video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s; }
+  .cards li.is-playing video { opacity: 1; }
   .cap { display: flex; justify-content: space-between; gap: var(--space-3); padding-block-start: var(--space-2); font-size: var(--fs-small); color: var(--text-dim); max-inline-size: none; }
   .cap b { font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
   .note { color: var(--text-dim); font-size: var(--fs-small); max-inline-size: none; }
@@ -230,12 +242,15 @@ const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
   .links a, .soon { font-size: var(--fs-small); color: var(--text); }
   .soon { color: var(--text-dim); }
   .proj-media { aspect-ratio: 1440 / 900; }
+  .proj-media > .media { block-size: 100%; }
   .featured .proj-media { display: flex; align-items: end; gap: var(--space-3); aspect-ratio: auto; }
   .featured .shot-desktop { flex: 1; aspect-ratio: 1440 / 900; }
   .featured .shot-mobile { inline-size: 18%; aspect-ratio: 390 / 844; }
   @media (min-width: 900px) {
     .proj { grid-template-columns: 1fr 1.6fr; gap: var(--space-6); }
     .featured { grid-template-columns: 1fr 2.2fr; }
+    .featured .proj-media { inline-size: 75%; justify-self: end; }
+    .proj:not(.featured) .proj-media { inline-size: 70%; justify-self: end; }
   }
 
   .skills h3 { color: var(--text); }
