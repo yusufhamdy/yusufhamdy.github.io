@@ -1,7 +1,9 @@
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-const base = 'http://localhost:4321';
+const base = process.env.BASE || 'http://localhost:4321';
+const sub = process.env.SUB || '';
+const tag = process.env.TAG || 'page';
 const sizes = { 1440: 900, 390: 844 };
 const report = { overflow: [], contrast: [], failures: [], renderer: '' };
 mkdirSync('shots', { recursive: true });
@@ -42,8 +44,8 @@ for (const [w, h] of Object.entries(sizes)) {
   for (const lang of ['ar', 'en']) {
     const ctx = await browser.newContext({ viewport: { width: +w, height: h }, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
-    await page.goto(`${base}/${lang}`, { waitUntil: 'networkidle' });
-    await page.waitForSelector('.thermal[data-ready]');
+    await page.goto(`${base}/${lang}${sub}`, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelector('.thermal')?.dataset.ready, null, { timeout: 15000 }).catch(() => console.log('not ready', lang, w));
     await page.waitForTimeout(600);
     if (!report.renderer) {
       report.renderer = await page.evaluate(() => {
@@ -57,7 +59,7 @@ for (const [w, h] of Object.entries(sizes)) {
     for (let y = 0; y < total; y += h / 2) { await page.evaluate((v) => scrollTo(0, v), y); await page.waitForTimeout(80); }
     await page.evaluate(() => scrollTo(0, 0));
     await page.waitForTimeout(300);
-    await page.screenshot({ path: `shots/page-${lang}-${w}.png`, fullPage: true });
+    await page.screenshot({ path: `shots/${tag}-${lang}-${w}.png`, fullPage: true });
 
     const sw = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
     report.overflow.push({ lang, w: +w, scrollWidth: sw[0], viewport: sw[1], ok: sw[0] <= sw[1] });
@@ -65,7 +67,7 @@ for (const [w, h] of Object.entries(sizes)) {
     await page.addStyleTag({ content: '*{color:transparent!important;text-shadow:none!important;-webkit-text-fill-color:transparent!important} img{visibility:hidden!important} .grain{display:none!important} .cursor-halo,.cursor-dot{display:none!important}' });
     // text colours must be read before hiding, so reload colours from a clean page
     const clean = await ctx.newPage();
-    await clean.goto(`${base}/${lang}`, { waitUntil: 'networkidle' });
+    await clean.goto(`${base}/${lang}${sub}`, { waitUntil: 'networkidle' });
     const boxes = await textBoxes(clean);
     await clean.close();
 
@@ -108,5 +110,5 @@ for (const [w, h] of Object.entries(sizes)) {
   }
 }
 await browser.close();
-writeFileSync('shots/report-pages.json', JSON.stringify(report, null, 1));
+writeFileSync(`shots/report-${tag}.json`, JSON.stringify(report, null, 1));
 console.log(JSON.stringify({ r: report.renderer.slice(0, 60), overflow: report.overflow, contrast: report.contrast, failures: report.failures.slice(0, 12), nfail: report.failures.length }));

@@ -355,3 +355,143 @@ content:
                     type: string
                   - name: image
                     type: image
+          - name: ghareeb_page
+            type: object
+            fields:
+              - name: meta
+                type: object
+                fields:
+                  - name: title_ar
+                    type: string
+                  - name: title_en
+                    type: string
+                  - name: description_ar
+                    type: string
+                  - name: description_en
+                    type: string
+              - name: title_ar
+                type: string
+              - name: title_en
+                type: string
+              - name: sub_ar
+                type: string
+              - name: sub_en
+                type: string
+              - name: info
+                type: object
+                list: true
+                fields:
+                  - name: label_ar
+                    type: string
+                  - name: label_en
+                    type: string
+                  - name: value_ar
+                    type: string
+                  - name: value_en
+                    type: string
+              - name: idea
+                type: object
+                fields:
+                  - name: number
+                    type: string
+                  - name: title_ar
+                    type: string
+                  - name: title_en
+                    type: string
+                  - name: text_ar
+                    type: string
+                  - name: text_en
+                    type: string
+              - name: website
+                type: object
+                fields:
+                  - name: number
+                    type: string
+                  - name: title_ar
+                    type: string
+                  - name: title_en
+                    type: string
+                  - name: text_ar
+                    type: string
+                  - name: text_en
+                    type: string
+                  - name: tags
+                    type: string
+                    list: true
+                  - name: shots
+                    type: object
+                    list: true
+                    fields:
+                      - name: image
+                        type: image
+                      - name: image_mobile
+                        type: image
+                      - name: alt_ar
+                        type: string
+                      - name: alt_en
+                        type: string
+              - name: challenge
+                type: object
+                fields:
+                  - name: number
+                    type: string
+                  - name: title_ar
+                    type: string
+                  - name: title_en
+                    type: string
+                  - name: text_ar
+                    type: string
+                  - name: text_en
+                    type: string
+              - name: numbers
+                type: object
+                fields:
+                  - name: number
+                    type: string
+                  - name: title_ar
+                    type: string
+                  - name: title_en
+                    type: string
+                  - name: items
+                    type: object
+                    list: true
+                    fields:
+                      - name: value
+                        type: string
+                      - name: label_ar
+                        type: string
+                      - name: label_en
+                        type: string
+                  - name: note_ar
+                    type: string
+                  - name: note_en
+                    type: string
+                  - name: asOf
+                    type: string
+              - name: top
+                type: object
+                fields:
+                  - name: number
+                    type: string
+                  - name: title_ar
+                    type: string
+                  - name: title_en
+                    type: string
+                  - name: cards
+                    type: string
+                    list: true
+                  - name: note_ar
+                    type: string
+                  - name: note_en
+                    type: string
+              - name: links
+                type: object
+                fields:
+                  - name: visit_ar
+                    type: string
+                  - name: visit_en
+                    type: string
+                  - name: back_ar
+                    type: string
+                  - name: back_en
+                    type: string

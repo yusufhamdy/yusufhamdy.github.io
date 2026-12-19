@@ -410,6 +410,140 @@
         }
       ],
       "achievements": []
+    },
+    "ghareeb_page": {
+      "meta": {
+        "title_ar": "غريب القرآن · يوسف حمدي",
+        "title_en": "Ghareeb Al-Quran · Yusuf Hamdy",
+        "description_ar": "موقع وسلسلة، معمولين لبعض.",
+        "description_en": "A website and a series, made for each other."
+      },
+      "title_ar": "غريب القرآن",
+      "title_en": "Ghareeb Al-Quran",
+      "sub_ar": "موقع وسلسلة، معمولين لبعض.",
+      "sub_en": "A website and a series, made for each other.",
+      "info": [
+        {
+          "label_ar": "الدور",
+          "label_en": "Role",
+          "value_ar": "كتابة · تصوير · مونتاج · Motion · تطوير الموقع",
+          "value_en": "Writing · Filming · Editing · Motion · Web development"
+        },
+        {
+          "label_ar": "السنة",
+          "label_en": "Year",
+          "value_ar": "2026",
+          "value_en": "2026"
+        },
+        {
+          "label_ar": "المنصات",
+          "label_en": "Platforms",
+          "value_ar": "TikTok · Instagram · YouTube",
+          "value_en": "TikTok · Instagram · YouTube"
+        },
+        {
+          "label_ar": "الموقع",
+          "label_en": "Website",
+          "value_ar": "ghareebalquran.com ↗",
+          "value_en": "ghareebalquran.com ↗",
+          "url": "https://ghareebalquran.com"
+        }
+      ],
+      "idea": {
+        "number": "01",
+        "title_ar": "الفكرة",
+        "title_en": "The idea",
+        "text_ar": "في جزء عم كلمات كتير بنقراها كل يوم ومش عارفين معناها. فعملت موقع بيشرح كل كلمة بمعناها وآيتها ومصدرها، وسلسلة فيديوهات بالعامية بتشرح كلمات كل يوم، والاتنين بيودّوا على بعض.",
+        "text_en": "Juz' Amma has many words we read every day without knowing what they mean. So I built a website that explains each word with its meaning, its verse and its source, plus a video series in everyday Egyptian Arabic that explains each day's words. Each one leads to the other."
+      },
+      "website": {
+        "number": "02",
+        "title_ar": "الموقع",
+        "title_en": "The website",
+        "text_ar": "73 كلمة في 28 سورة. تقدر تدوّر على الكلمة بالتشكيل أو من غيره، أو تتصفّح بالسورة، أو تدوس \"اسحب كلمة\" ويطلعلك كلمة عشوائية. وكل كلمة ليها صفحة فيها معناها وآيتها ومصدرها. وفيه تحدي 30 يوم بيفتح يوم جديد كل ليلة الساعة 10. والموقع ممكن يتثبّت على الموبايل كتطبيق.",
+        "text_en": "73 words across 28 surahs. You can search for a word with or without diacritics, browse by surah, or tap 'Random word'. Every word has its own page with its meaning, verse and source. A 30-day challenge unlocks a new day every night at 10 PM, and the site can be installed on your phone like an app.",
+        "tags": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Firebase Hosting",
+          "Firestore",
+          "PWA",
+          "GitHub Actions",
+          "Playwright",
+          "Sentry"
+        ],
+        "shots": [
+          {
+            "image": "/media/ghareeb-desktop.jpg",
+            "image_mobile": "/media/ghareeb-mobile.jpg",
+            "alt_ar": "الصفحة الرئيسية لموقع غريب القرآن",
+            "alt_en": "The Ghareeb Al-Quran home page"
+          },
+          {
+            "image": "/media/ghareeb-word-desktop.jpg",
+            "image_mobile": "/media/ghareeb-word-mobile.jpg",
+            "alt_ar": "صفحة كلمة «الطارق»",
+            "alt_en": "The word page for «At-Tariq»"
+          },
+          {
+            "image": "/media/ghareeb-challenge-desktop.jpg",
+            "image_mobile": "/media/ghareeb-challenge-mobile.jpg",
+            "alt_ar": "صفحة التحدي",
+            "alt_en": "The challenge page"
+          }
+        ]
+      },
+      "challenge": {
+        "number": "03",
+        "title_ar": "التحدي",
+        "title_en": "The challenge",
+        "text_ar": "30 حلقة، كل حلقة بتشرح كلمات يوم من التحدي. بكتب السكريبت، وبصوّر، وبمنتج، وبعمل الأنيميشن والكابشنز، وبنشر على 3 منصات، وكل فيديو بيودّي على الموقع: يا إما من اللينك في الـ bio، يا إما من وصف الفيديو على يوتيوب، اللي فيه لينك صفحة كل كلمة.",
+        "text_en": "30 episodes, each explaining one day's words. I write the script, film, edit, animate and caption every episode, then publish it on 3 platforms. Every video leads to the site, through the link in bio or the YouTube description, which links each word's page."
+      },
+      "numbers": {
+        "number": "04",
+        "title_ar": "الأرقام",
+        "title_en": "Numbers",
+        "items": [
+          {
+            "value": "+1.19M",
+            "label_ar": "مشاهدة في أول 20 يوم",
+            "label_en": "views in the first 20 days"
+          },
+          {
+            "value": "712K",
+            "label_ar": "الماعون، أعلى حلقة",
+            "label_en": "Al-Ma'un, the top episode"
+          },
+          {
+            "value": "73",
+            "label_ar": "كلمة في 28 سورة",
+            "label_en": "words across 28 surahs"
+          }
+        ],
+        "note_ar": "الأرقام مجموع كل المنصات · لحد ديسمبر 2026",
+        "note_en": "Numbers are totals across all platforms · as of December 2026",
+        "asOf": "2026-12-18"
+      },
+      "top": {
+        "number": "05",
+        "title_ar": "أحسن الحلقات",
+        "title_en": "Top episodes",
+        "cards": [
+          "maun",
+          "humazah",
+          "dassaha"
+        ],
+        "note_ar": "ومن التحدي طلع فيديو \"طريقة حفظ البينة\" بنفس الشكل.",
+        "note_en": "The challenge also led to a spin-off video, 'How to memorize Al-Bayyina', in the same style."
+      },
+      "links": {
+        "visit_ar": "افتح الموقع ↗",
+        "visit_en": "Visit the website ↗",
+        "back_ar": "ارجع للشغل",
+        "back_en": "Back to work"
+      }
     }
   }
 }

@@ -74,7 +74,7 @@ const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
             <div><dt>{n.value}</dt><dd>{pick(n, 'label', lang)}</dd></div>
           ))}
         </dl>
-        <a class="more" href={ghareeb.site}>{pick(ghareeb, 'link_label', lang)}</a>
+        <a class="more" href={`/${lang}/ghareeb`}>{pick(ghareeb, 'link_label', lang)}</a>
       </div>
     </div>
   </section>

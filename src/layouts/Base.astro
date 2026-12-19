@@ -3,8 +3,8 @@ import '../styles/global.css';
 import { dir, otherLang, pick, t, type Lang } from '../lib/i18n';
 import site from '../../data/site.json';
 
-interface Props { lang: Lang; path?: string; title: string; }
-const { lang, path = '', title } = Astro.props;
+interface Props { lang: Lang; path?: string; title: string; description?: string; }
+const { lang, path = '', title, description } = Astro.props;
 const other = otherLang(lang);
 const switchHref = `/${other}${path ? `/${path}` : ''}`;
 ---
@@ -16,6 +16,7 @@ const switchHref = `/${other}${path ? `/${path}` : ''}`;
     <meta name="theme-color" content="#070707" />
     <meta name="robots" content="noindex" />
     <title>{title}</title>
+    {description && <meta name="description" content={description} />}
     <link rel="preload" href="/fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>
