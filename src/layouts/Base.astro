@@ -47,6 +47,7 @@ const switchHref = `/${other}${path ? `/${path}` : ''}`;
     )}
     <link rel="preload" href="/fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`/fonts/ibm-plex-sans-${lang === 'ar' ? 'arabic-arabic' : 'latin'}-400-normal.woff2`} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>
     <slot name="head" />
   </head>
