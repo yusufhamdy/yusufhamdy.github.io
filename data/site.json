@@ -158,7 +158,8 @@
           "value": "73",
           "label_ar": "كلمة في 28 سورة",
           "label_en": "words across 28 surahs",
-          "asOf": "2026-12-18"
+          "asOf": "2026-12-18",
+          "source": "ghareebalquran.com home page"
         }
       ],
       "link_label_ar": "شوف المشروع ←",
@@ -519,7 +520,9 @@
           {
             "value": "73",
             "label_ar": "كلمة في 28 سورة",
-            "label_en": "words across 28 surahs"
+            "label_en": "words across 28 surahs",
+            "source": "ghareebalquran.com home page",
+            "asOf": "2026-12-18"
           }
         ],
         "note_ar": "الأرقام مجموع كل المنصات · لحد ديسمبر 2026",
