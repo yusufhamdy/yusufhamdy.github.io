@@ -247,6 +247,8 @@ content:
                     type: string
                   - name: link
                     type: string
+                  - name: ratio
+                    type: string
               - name: views_ar
                 type: string
               - name: views_en

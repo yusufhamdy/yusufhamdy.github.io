@@ -84,8 +84,8 @@ const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
     <ul class="cards">
       {content.achievements.map((card) => (
         <li data-reveal>
-          <div class="media" data-preview>
-            <img src={card.image} width="720" height="1280" alt="" loading="lazy" decoding="async" />
+          <div class="media" style={`aspect-ratio: ${card.ratio}`}>
+            <img src={card.image} width={Number(card.ratio.split("/")[0]) * 80} height={Number(card.ratio.split("/")[1]) * 80} alt="" loading="lazy" decoding="async" />
             <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster={card.image} data-mp4={card.video_mp4} data-webm={card.video_webm}></video>
           </div>
           <p class="cap"><span>{pick(card, 'title', lang)}</span><b>{card.total} {pick(content, 'views', lang)}</b></p>
@@ -226,7 +226,7 @@ const alt = (item: Record<string, unknown>) => pick(item, 'alt', lang);
     .cards li:nth-child(2n) { margin-block-start: 77px; }
   }
   @media (min-width: 1100px) { .cards { grid-template-columns: repeat(4, 1fr); } }
-  .cards .media { position: relative; aspect-ratio: 9 / 16; }
+  .cards .media { position: relative; }
   .cards video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s; }
   .cards li.is-playing video { opacity: 1; }
   .cap { display: flex; justify-content: space-between; gap: var(--space-3); padding-block-start: var(--space-2); font-size: var(--fs-small); color: var(--text-dim); max-inline-size: none; }
