@@ -1,0 +1,42 @@
+---
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div class="cursor-halo" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true" data-label={t(lang).view}><span class="cursor-label"></span></div>
+
+<style is:global>
+  .cursor-halo, .cursor-dot { position: fixed; inset-block-start: 0; inset-inline-start: 0; pointer-events: none; opacity: 0; }
+  .cursor-halo {
+    z-index: 1;
+    inline-size: 360px;
+    block-size: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ba6f43 0%, #8e3056 45%, transparent 70%);
+    filter: blur(8px);
+    transition: opacity 0.4s;
+  }
+  .cursor-halo.is-visible { opacity: 0.07; }
+  .cursor-dot {
+    z-index: 9999;
+    inline-size: 14px;
+    block-size: 14px;
+    border-radius: 50%;
+    background: #fff;
+    mix-blend-mode: exclusion;
+    display: grid;
+    place-items: center;
+    transition: width 0.45s var(--ease-expo), height 0.45s var(--ease-expo), opacity 0.3s;
+  }
+  .cursor-dot.is-visible { opacity: 1; }
+  .cursor-dot.is-active { inline-size: 64px; block-size: 64px; }
+  .cursor-label { font-size: 0.75rem; font-weight: 600; color: #070707; opacity: 0; transition: opacity 0.3s 0.1s; }
+  .cursor-dot.is-active .cursor-label { opacity: 1; }
+  .has-cursor, .has-cursor a, .has-cursor button, .has-cursor [data-cursor] { cursor: none; }
+</style>
+
+<script>
+  import { initCursor } from '../scripts/cursor';
+  initCursor();
+</script>

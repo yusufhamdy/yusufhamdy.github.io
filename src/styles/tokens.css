@@ -1,0 +1,40 @@
+:root {
+  --bg: #070707;
+  --violet: #3f2d5a;
+  --magenta: #8e3056;
+  --coral: #b66152;
+  --orange: #ba6f43;
+  --ice: #8a9aa0;
+  --core: #c8b3b3;
+
+  --text: #f3eeed;
+  --text-dim: #b9b1b2;
+  --text-grey: #9b9496;
+  --scrim: rgb(7 7 7 / 0.8);
+  --line: rgb(243 238 237 / 0.16);
+  --focus: #ffb27a;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 7rem;
+
+  --radius: 6px;
+  --measure: 62ch;
+  --gutter: clamp(1rem, 4vw, 3rem);
+
+  --font-display: system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-body: system-ui, "Segoe UI", Tahoma, sans-serif;
+
+  --fs-hero: clamp(2.4rem, 7vw, 5.5rem);
+  --fs-title: clamp(1.6rem, 3.6vw, 2.6rem);
+  --fs-body: clamp(1rem, 1.2vw, 1.15rem);
+  --fs-small: 0.85rem;
+  --fs-number: clamp(2.2rem, 5vw, 3.8rem);
+
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-wipe: cubic-bezier(0.76, 0, 0.24, 1);
+}

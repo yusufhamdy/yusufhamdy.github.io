@@ -1,0 +1,117 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ThermalBackground from '../../../components/ThermalBackground.astro';
+import Cursor from '../../../components/Cursor.astro';
+import { languages, t, type Lang } from '../../../lib/i18n';
+
+export const getStaticPaths = () => languages.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+
+const copy = {
+  ar: {
+    title: 'مختبر الحرارة',
+    eyebrow: 'مختبر · غير مرتبط بالقائمة',
+    h1: 'خلفية حرارية، بتسخن تحت إيدك',
+    lead: 'حرّك المؤشر أو المس الشاشة: المكان تحته بيسخن وبعدين بيبرد في حوالي ثانية ونص.',
+    cards: 'كروت الظهور',
+    card: 'كارت',
+    words: 'ببني المنتج، وبعمل المحتوى اللي بيجيب الناس له. كل كلمة هنا بتتحول من الرمادي للأبيض مع ما بتنزل في الصفحة، عشان العين تمشي مع الجملة بالظبط بالسرعة اللي بتقرأ بيها.',
+  },
+  en: {
+    title: 'Thermal lab',
+    eyebrow: 'Lab · not linked in the nav',
+    h1: 'A thermal background that heats up under your hand',
+    lead: 'Move the pointer or touch the screen: the spot under it heats up, then cools back in about 1.5 seconds.',
+    cards: 'Reveal cards',
+    card: 'Card',
+    words: 'I build the product — and the content that brings people to it. Every word here turns from grey to white as you scroll down the page, so the eye moves through the sentence at exactly the pace you read.',
+  },
+}[lang];
+const cards = [1, 2, 3, 4, 5, 6];
+---
+<Base lang={lang} path="lab/thermal" title={`${copy.title} — Portfolio`}>
+  <ThermalBackground slot="background" />
+  <Cursor lang={lang} />
+
+  <section class="calm hero-block">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h1>{copy.h1}</h1>
+    <p class="lead">{copy.lead}</p>
+  </section>
+
+  <section class="words-block">
+    <p class="words" data-wordscroll>{copy.words}</p>
+  </section>
+
+  <section class="cards-block">
+    <h2 class="calm">{copy.cards}</h2>
+    <ul class="cards">
+      {cards.map((n) => (
+        <li class="card" data-reveal>
+          <a href="#main" class="card-link" data-cursor aria-label={`${copy.card} ${n}`}>
+            <div class="media">
+              <div class="media-img" data-tone={n % 3}><span>{String(n).padStart(2, '0')}</span></div>
+            </div>
+            <p class="card-title calm">{copy.card} {n}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <div class="tail"></div>
+</Base>
+
+<style>
+  .hero-block { margin-block: var(--space-6) var(--space-7); display: grid; gap: var(--space-3); }
+  .lead { color: var(--text-dim); }
+  .words-block { min-block-size: 120vh; display: grid; align-content: center; margin-block-end: var(--space-6); }
+  .words {
+    font: 600 clamp(1.6rem, 4.4vw, 3.2rem) / 1.4 var(--font-display);
+    max-inline-size: 28ch;
+    background: rgb(7 7 7 / 0.94);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius);
+  }
+  .words :global(.ws-word) { color: color-mix(in srgb, #fff calc(var(--p, 0) * 100%), var(--text-grey)); }
+  .cards-block { display: grid; gap: var(--space-5); margin-block-end: var(--space-7); }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+  @media (min-width: 900px) {
+    .cards { grid-template-columns: repeat(3, 1fr); align-items: start; }
+    .card:nth-child(3n + 2) { margin-block-start: 77px; }
+  }
+  .card { opacity: 0; transform: translateY(48px); transition: opacity 1.2s var(--ease-expo), transform 1.2s var(--ease-expo); }
+  .card.is-in { opacity: 1; transform: none; }
+  .card-link { display: grid; gap: var(--space-3); text-decoration: none; }
+  .media { clip-path: inset(50% 0 50% 0); transition: clip-path 1.4s var(--ease-wipe); aspect-ratio: 4 / 5; overflow: hidden; }
+  .card.is-in .media { clip-path: inset(0); }
+  .media-img {
+    inline-size: 100%;
+    block-size: 100%;
+    display: grid;
+    place-items: end start;
+    padding: var(--space-4);
+    font: 600 3rem / 1 var(--font-display);
+    color: rgb(243 238 237 / 0.85);
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 0.9s var(--ease-expo), transform 1.4s var(--ease-expo);
+  }
+  .media-img[data-tone="0"] { background: #3f2d5a; }
+  .media-img[data-tone="1"] { background: #5a2440; }
+  .media-img[data-tone="2"] { background: #4a3a34; }
+  .card.is-in .media-img { opacity: 1; transform: none; }
+  .card-title { font-size: var(--fs-small); padding: var(--space-2) var(--space-3); }
+  .tail { block-size: 40vh; }
+  @media (prefers-reduced-motion: reduce) {
+    .card { opacity: 1; transform: none; }
+    .media { clip-path: inset(0); }
+    .media-img { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  import { initReveal } from '../../../scripts/reveal';
+  import { initWordScroll } from '../../../scripts/wordscroll';
+  initWordScroll();
+  initReveal();
+</script>

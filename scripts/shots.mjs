@@ -1,0 +1,139 @@
+import { chromium } from 'playwright';
+import { writeFileSync } from 'node:fs';
+
+const base = 'http://localhost:4321';
+const widths = [1440, 390];
+const pages = ['lab/thermal', 'lab/type'];
+const langs = ['ar', 'en'];
+const report = { renderer: '', contrast: [], focus: [], reduced: {} };
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH,
+  args: ['--use-angle=d3d11', '--enable-gpu-rasterization', '--ignore-gpu-blocklist', '--enable-webgl'],
+});
+
+async function rendererOf(page) {
+  return page.evaluate(() => {
+    const gl = document.createElement('canvas').getContext('webgl');
+    const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+    return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'no-webgl';
+  });
+}
+
+async function newPage(width, opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height: width > 600 ? 900 : 844 }, ...opts });
+  return { ctx, page: await ctx.newPage() };
+}
+
+// fallback image from the shader's own static frame
+{
+  const { ctx, page } = await newPage(1440, { reducedMotion: 'reduce' });
+  await page.goto(`${base}/ar/lab/thermal`);
+  await page.waitForSelector('canvas[data-ready]');
+  report.renderer = await rendererOf(page);
+  const url = await page.evaluate(() => document.querySelector('canvas').toDataURL('image/jpeg', 0.82));
+  writeFileSync('public/thermal-fallback.jpg', Buffer.from(url.split(',')[1], 'base64'));
+  await ctx.close();
+}
+
+for (const width of widths) {
+  for (const lang of langs) {
+    for (const p of pages) {
+      const { ctx, page } = await newPage(width, { hasTouch: width < 600 });
+      await page.goto(`${base}/${lang}/${p}`);
+      await page.waitForTimeout(800);
+      const name = `shots/${p.replace('/', '-')}-${lang}-${width}`;
+      if (p === 'lab/type') {
+        await page.screenshot({ path: `${name}.png`, fullPage: true });
+      } else {
+        await page.mouse.move(width / 2, 300);
+        await page.mouse.move(width / 2 + 120, 340, { steps: 6 });
+        await page.waitForTimeout(250);
+        await page.screenshot({ path: `${name}-top.png` });
+        await page.evaluate(() => window.scrollTo(0, document.querySelector('.cards-block').offsetTop - 80));
+        await page.waitForTimeout(2200);
+        await page.screenshot({ path: `${name}-cards.png` });
+      }
+      await ctx.close();
+    }
+  }
+}
+
+// contrast: sample the real pixels behind text with text hidden
+for (const lang of langs) {
+  const { ctx, page } = await newPage(1440);
+  await page.goto(`${base}/${lang}/lab/thermal`);
+  await page.waitForTimeout(800);
+  for (const pos of [0, 0.35, 0.7]) {
+    await page.evaluate((f) => window.scrollTo(0, f * (document.documentElement.scrollHeight - innerHeight)), pos);
+    await page.waitForTimeout(500);
+    const rects = await page.evaluate(() => {
+      const out = [];
+      document.querySelectorAll('h1,h2,.lead,.eyebrow,.words,.card-title').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const cs = getComputedStyle(el);
+        const m = 8; out.push({ sel: el.className || el.tagName, x: r.x + m, y: Math.max(0, r.y) + m, w: Math.max(1, r.width - 2 * m), h: Math.max(1, Math.min(r.bottom, innerHeight) - Math.max(0, r.y) - 2 * m), color: cs.color });
+      });
+      return out;
+    });
+    await page.addStyleTag({ content: '*{color:transparent!important}.cursor-dot,.cursor-halo{display:none!important}' });
+    const shot = (await page.screenshot()).toString('base64');
+    await page.reload();
+    await page.waitForTimeout(300);
+    const res = await page.evaluate(async ({ shot, rects }) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${shot}`;
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d');
+      g.drawImage(img, 0, 0);
+      const lum = (r, gg, b) => [r, gg, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+      return rects.map((r) => {
+        const d = g.getImageData(Math.round(r.x), Math.round(r.y), Math.max(1, Math.round(r.w)), Math.max(1, Math.round(r.h))).data;
+        let max = 0;
+        for (let i = 0; i < d.length; i += 4) max = Math.max(max, lum(d[i], d[i + 1], d[i + 2]));
+        const [tr, tg, tb] = r.color.match(/\d+/g).map(Number);
+        const tl = lum(tr, tg, tb);
+        return { sel: r.sel, ratio: +((Math.max(tl, max) + 0.05) / (Math.min(tl, max) + 0.05)).toFixed(2) };
+      });
+    }, { shot, rects });
+    report.contrast.push(...res.map((r) => ({ lang, scroll: pos, ...r })));
+  }
+  await ctx.close();
+}
+
+// keyboard focus + reduced motion
+{
+  const { ctx, page } = await newPage(1440);
+  await page.goto(`${base}/en/lab/thermal`);
+  for (let i = 0; i < 3; i++) {
+    await page.keyboard.press('Tab');
+    report.focus.push(await page.evaluate(() => { const e = document.activeElement; const s = getComputedStyle(e); return `${e.className || e.tagName}: outline ${s.outlineStyle} ${s.outlineWidth}`; }));
+  }
+  await ctx.close();
+}
+{
+  const { ctx, page } = await newPage(1440, { reducedMotion: 'reduce' });
+  await page.goto(`${base}/en/lab/thermal`);
+  await page.waitForTimeout(700);
+  const a = await page.evaluate(() => document.querySelector('canvas').toDataURL().length + ':' + document.querySelector('canvas').toDataURL().slice(-60));
+  await page.waitForTimeout(1200);
+  const b = await page.evaluate(() => document.querySelector('canvas').toDataURL().length + ':' + document.querySelector('canvas').toDataURL().slice(-60));
+  report.reduced = await page.evaluate(() => ({
+    grainAnimation: getComputedStyle(document.querySelector('.grain')).animationName,
+    cardOpacity: getComputedStyle(document.querySelector('.card')).opacity,
+    wordsWhite: getComputedStyle(document.querySelector('.ws-word')).color,
+  }));
+  report.reduced.canvasStatic = a === b;
+  await ctx.close();
+}
+
+await browser.close();
+writeFileSync('shots/report.json', JSON.stringify(report, null, 1));
+const worst = Math.min(...report.contrast.map((c) => c.ratio));
+console.log('renderer:', report.renderer);
+console.log('min contrast:', worst, report.contrast.filter((c) => c.ratio < 4.5).map((c) => `${c.lang}/${c.scroll}/${c.sel}=${c.ratio}`));
+console.log('focus:', report.focus);
+console.log('reduced:', report.reduced);

@@ -1,0 +1,584 @@
+{
+  "media": "public/media",
+  "content": [
+    {
+      "name": "site",
+      "label": "Site content",
+      "type": "file",
+      "path": "data/site.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "asOf",
+          "type": "string"
+        },
+        {
+          "name": "owner",
+          "type": "object",
+          "fields": [
+            {
+              "name": "name_ar",
+              "type": "string"
+            },
+            {
+              "name": "name_en",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "positioning",
+          "type": "object",
+          "fields": [
+            {
+              "name": "ar",
+              "type": "string"
+            },
+            {
+              "name": "en",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "accounts",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "platform",
+              "type": "string"
+            },
+            {
+              "name": "metric_ar",
+              "type": "string"
+            },
+            {
+              "name": "metric_en",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            },
+            {
+              "name": "asOf",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "sections",
+          "type": "object",
+          "fields": [
+            {
+              "name": "hero",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "title_ar",
+                  "type": "string"
+                },
+                {
+                  "name": "title_en",
+                  "type": "string"
+                },
+                {
+                  "name": "intro_ar",
+                  "type": "text"
+                },
+                {
+                  "name": "intro_en",
+                  "type": "text"
+                },
+                {
+                  "name": "achievements",
+                  "type": "object",
+                  "list": true,
+                  "fields": [
+                    {
+                      "name": "title_ar",
+                      "type": "string"
+                    },
+                    {
+                      "name": "title_en",
+                      "type": "string"
+                    },
+                    {
+                      "name": "value",
+                      "type": "string"
+                    },
+                    {
+                      "name": "date",
+                      "type": "string"
+                    },
+                    {
+                      "name": "link",
+                      "type": "string"
+                    },
+                    {
+                      "name": "image",
+                      "type": "image"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ghareeb",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "title_ar",
+                  "type": "string"
+                },
+                {
+                  "name": "title_en",
+                  "type": "string"
+                },
+                {
+                  "name": "intro_ar",
+                  "type": "text"
+                },
+                {
+                  "name": "intro_en",
+                  "type": "text"
+                },
+                {
+                  "name": "achievements",
+                  "type": "object",
+                  "list": true,
+                  "fields": [
+                    {
+                      "name": "title_ar",
+                      "type": "string"
+                    },
+                    {
+                      "name": "title_en",
+                      "type": "string"
+                    },
+                    {
+                      "name": "value",
+                      "type": "string"
+                    },
+                    {
+                      "name": "date",
+                      "type": "string"
+                    },
+                    {
+                      "name": "link",
+                      "type": "string"
+                    },
+                    {
+                      "name": "image",
+                      "type": "image"
+                    }
+                  ]
+                },
+                {
+                  "name": "site",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "hifz",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "title_ar",
+                  "type": "string"
+                },
+                {
+                  "name": "title_en",
+                  "type": "string"
+                },
+                {
+                  "name": "intro_ar",
+                  "type": "text"
+                },
+                {
+                  "name": "intro_en",
+                  "type": "text"
+                },
+                {
+                  "name": "achievements",
+                  "type": "object",
+                  "list": true,
+                  "fields": [
+                    {
+                      "name": "title_ar",
+                      "type": "string"
+                    },
+                    {
+                      "name": "title_en",
+                      "type": "string"
+                    },
+                    {
+                      "name": "value",
+                      "type": "string"
+                    },
+                    {
+                      "name": "date",
+                      "type": "string"
+                    },
+                    {
+                      "name": "link",
+                      "type": "string"
+                    },
+                    {
+                      "name": "image",
+                      "type": "image"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "web",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "title_ar",
+                  "type": "string"
+                },
+                {
+                  "name": "title_en",
+                  "type": "string"
+                },
+                {
+                  "name": "intro_ar",
+                  "type": "text"
+                },
+                {
+                  "name": "intro_en",
+                  "type": "text"
+                },
+                {
+                  "name": "achievements",
+                  "type": "object",
+                  "list": true,
+                  "fields": [
+                    {
+                      "name": "title_ar",
+                      "type": "string"
+                    },
+                    {
+                      "name": "title_en",
+                      "type": "string"
+                    },
+                    {
+                      "name": "value",
+                      "type": "string"
+                    },
+                    {
+                      "name": "date",
+                      "type": "string"
+                    },
+                    {
+                      "name": "link",
+                      "type": "string"
+                    },
+                    {
+                      "name": "image",
+                      "type": "image"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "motion",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "title_ar",
+                  "type": "string"
+                },
+                {
+                  "name": "title_en",
+                  "type": "string"
+                },
+                {
+                  "name": "intro_ar",
+                  "type": "text"
+                },
+                {
+                  "name": "intro_en",
+                  "type": "text"
+                },
+                {
+                  "name": "achievements",
+                  "type": "object",
+                  "list": true,
+                  "fields": [
+                    {
+                      "name": "title_ar",
+                      "type": "string"
+                    },
+                    {
+                      "name": "title_en",
+                      "type": "string"
+                    },
+                    {
+                      "name": "value",
+                      "type": "string"
+                    },
+                    {
+                      "name": "date",
+                      "type": "string"
+                    },
+                    {
+                      "name": "link",
+                      "type": "string"
+                    },
+                    {
+                      "name": "image",
+                      "type": "image"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "design",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "title_ar",
+                  "type": "string"
+                },
+                {
+                  "name": "title_en",
+                  "type": "string"
+                },
+                {
+                  "name": "intro_ar",
+                  "type": "text"
+                },
+                {
+                  "name": "intro_en",
+                  "type": "text"
+                },
+                {
+                  "name": "achievements",
+                  "type": "object",
+                  "list": true,
+                  "fields": [
+                    {
+                      "name": "title_ar",
+                      "type": "string"
+                    },
+                    {
+                      "name": "title_en",
+                      "type": "string"
+                    },
+                    {
+                      "name": "value",
+                      "type": "string"
+                    },
+                    {
+                      "name": "date",
+                      "type": "string"
+                    },
+                    {
+                      "name": "link",
+                      "type": "string"
+                    },
+                    {
+                      "name": "image",
+                      "type": "image"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "skills",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "title_ar",
+                  "type": "string"
+                },
+                {
+                  "name": "title_en",
+                  "type": "string"
+                },
+                {
+                  "name": "intro_ar",
+                  "type": "text"
+                },
+                {
+                  "name": "intro_en",
+                  "type": "text"
+                },
+                {
+                  "name": "achievements",
+                  "type": "object",
+                  "list": true,
+                  "fields": [
+                    {
+                      "name": "title_ar",
+                      "type": "string"
+                    },
+                    {
+                      "name": "title_en",
+                      "type": "string"
+                    },
+                    {
+                      "name": "value",
+                      "type": "string"
+                    },
+                    {
+                      "name": "date",
+                      "type": "string"
+                    },
+                    {
+                      "name": "link",
+                      "type": "string"
+                    },
+                    {
+                      "name": "image",
+                      "type": "image"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "process",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "title_ar",
+                  "type": "string"
+                },
+                {
+                  "name": "title_en",
+                  "type": "string"
+                },
+                {
+                  "name": "intro_ar",
+                  "type": "text"
+                },
+                {
+                  "name": "intro_en",
+                  "type": "text"
+                },
+                {
+                  "name": "achievements",
+                  "type": "object",
+                  "list": true,
+                  "fields": [
+                    {
+                      "name": "title_ar",
+                      "type": "string"
+                    },
+                    {
+                      "name": "title_en",
+                      "type": "string"
+                    },
+                    {
+                      "name": "value",
+                      "type": "string"
+                    },
+                    {
+                      "name": "date",
+                      "type": "string"
+                    },
+                    {
+                      "name": "link",
+                      "type": "string"
+                    },
+                    {
+                      "name": "image",
+                      "type": "image"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "contact",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "title_ar",
+                  "type": "string"
+                },
+                {
+                  "name": "title_en",
+                  "type": "string"
+                },
+                {
+                  "name": "intro_ar",
+                  "type": "text"
+                },
+                {
+                  "name": "intro_en",
+                  "type": "text"
+                },
+                {
+                  "name": "achievements",
+                  "type": "object",
+                  "list": true,
+                  "fields": [
+                    {
+                      "name": "title_ar",
+                      "type": "string"
+                    },
+                    {
+                      "name": "title_en",
+                      "type": "string"
+                    },
+                    {
+                      "name": "value",
+                      "type": "string"
+                    },
+                    {
+                      "name": "date",
+                      "type": "string"
+                    },
+                    {
+                      "name": "link",
+                      "type": "string"
+                    },
+                    {
+                      "name": "image",
+                      "type": "image"
+                    }
+                  ]
+                },
+                {
+                  "name": "email",
+                  "type": "string"
+                },
+                {
+                  "name": "whatsapp",
+                  "type": "string"
+                },
+                {
+                  "name": "tiktok",
+                  "type": "string"
+                },
+                {
+                  "name": "instagram",
+                  "type": "string"
+                },
+                {
+                  "name": "youtube",
+                  "type": "string"
+                },
+                {
+                  "name": "github",
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

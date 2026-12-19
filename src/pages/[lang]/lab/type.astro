@@ -1,0 +1,130 @@
+---
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/noto-naskh-arabic';
+import '@fontsource-variable/noto-sans-arabic';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/readex-pro';
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '@fontsource/ibm-plex-sans-arabic/700.css';
+import Base from '../../../layouts/Base.astro';
+import site from '../../../../data/site.json';
+import { languages, type Lang } from '../../../lib/i18n';
+
+export const getStaticPaths = () => languages.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+
+const pairings = [
+  {
+    id: 'a',
+    name: 'A — Editorial serif',
+    latin: 'Playfair Display (display) + Source Serif 4 (body)',
+    arabic: 'Noto Naskh Arabic (display) + Noto Sans Arabic (body)',
+    source: 'Data rows: Arabic Elegant (#26) + Minimalist Monochrome Editorial',
+    license: 'SIL OFL 1.1 (all four families)',
+  },
+  {
+    id: 'b',
+    name: 'B — Geometric tech',
+    latin: 'Space Grotesk (display) + DM Sans (body)',
+    arabic: 'Readex Pro (display and body)',
+    source: 'Data row: Tech Startup (#3); Arabic companion outside the data',
+    license: 'SIL OFL 1.1 (all three families)',
+  },
+  {
+    id: 'c',
+    name: 'C — One family, two scripts',
+    latin: 'IBM Plex Sans (display and body)',
+    arabic: 'IBM Plex Sans Arabic (display and body)',
+    source: 'Data row: Financial Trust (#31); matching Arabic family',
+    license: 'SIL OFL 1.1 (both families)',
+  },
+];
+
+const ar = {
+  hero: 'ببني المنتج، وبعمل المحتوى اللي بيجيب الناس له',
+  title: 'غريب عمّة: تحدّي ٢٠ يوم',
+  body: 'بنيت الموقع بنفسي، وكتبت وصوّرت ووندرت وحرّكت كل فيديو في التحدي. كل فيديو مربوط بصفحة الكلمة اللي بيشرحها على الموقع.',
+};
+const en = {
+  hero: 'I build the product — and the content that brings people to it.',
+  title: 'Ghareeb Amma: a 20-day challenge',
+  body: 'I built the site myself, and I wrote, filmed, edited and animated every video in the challenge. Each video links to the word page it explains on the site.',
+};
+const numbers = [
+  { value: '705.9K', ar: 'مشاهدة اليوم ٤', en: 'Day 4 views' },
+  { value: '1.19M', ar: 'إجمالي المشاهدات', en: 'Total views' },
+  { value: '15.1K', ar: 'متابع تيك توك', en: 'TikTok followers' },
+];
+const heading = lang === 'ar' ? 'مختبر الخطوط: ٣ أزواج، الاختيار ليك' : 'Type lab: 3 pairings, you choose';
+const note = lang === 'ar' ? `الأرقام بتاريخ ${site.asOf}` : `Numbers as of ${site.asOf}`;
+---
+<Base lang={lang} path="lab/type" title="Type lab — Portfolio">
+  <header class="intro">
+    <p class="eyebrow">{note}</p>
+    <h1>{heading}</h1>
+  </header>
+
+  {pairings.map((p) => (
+    <section class={`pairing pairing-${p.id}`} aria-labelledby={`h-${p.id}`}>
+      <div class="meta">
+        <h2 id={`h-${p.id}`}>{p.name}</h2>
+        <dl>
+          <dt>Latin</dt><dd>{p.latin}</dd>
+          <dt>Arabic</dt><dd>{p.arabic}</dd>
+          <dt>Source</dt><dd>{p.source}</dd>
+          <dt>License</dt><dd>{p.license}</dd>
+        </dl>
+      </div>
+      <div class="specimens">
+        <article class="specimen" lang="ar" dir="rtl">
+          <p class="s-hero">{ar.hero}</p>
+          <p class="s-title">{ar.title}</p>
+          <p class="s-body">{ar.body}</p>
+          <ul class="s-numbers">{numbers.map((n) => <li><b>{n.value}</b><span>{n.ar}</span></li>)}</ul>
+        </article>
+        <article class="specimen" lang="en" dir="ltr">
+          <p class="s-hero">{en.hero}</p>
+          <p class="s-title">{en.title}</p>
+          <p class="s-body">{en.body}</p>
+          <ul class="s-numbers">{numbers.map((n) => <li><b>{n.value}</b><span>{n.en}</span></li>)}</ul>
+        </article>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .intro { margin-block: var(--space-5); }
+  .pairing { border-block-start: 1px solid var(--line); padding-block: var(--space-6); display: grid; gap: var(--space-5); }
+  .meta { display: grid; gap: var(--space-3); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0; font-size: var(--fs-small); color: var(--text-dim); }
+  dt { color: var(--text); }
+  dd { margin: 0; }
+  .specimens { display: grid; gap: var(--space-5); }
+  @media (min-width: 900px) { .specimens { grid-template-columns: 1fr 1fr; gap: var(--space-6); } }
+  .specimen { display: grid; gap: var(--space-4); align-content: start; }
+  .s-hero { font-size: var(--fs-hero); line-height: 1.12; font-weight: 700; max-inline-size: 14ch; }
+  .s-title { font-size: var(--fs-title); font-weight: 600; }
+  .s-body { font-size: var(--fs-body); max-inline-size: 48ch; color: var(--text-dim); line-height: 1.8; }
+  .s-numbers { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-5); }
+  .s-numbers li { display: grid; }
+  .s-numbers b { font-size: var(--fs-number); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; direction: ltr; }
+  .s-numbers span { font-size: var(--fs-small); color: var(--text-dim); }
+
+  .pairing-a [lang="en"] .s-hero, .pairing-a [lang="en"] .s-title, .pairing-a [lang="en"] .s-numbers b { font-family: "Playfair Display Variable", serif; }
+  .pairing-a [lang="en"] .s-body, .pairing-a [lang="en"] .s-numbers span { font-family: "Source Serif 4 Variable", serif; }
+  .pairing-a [lang="ar"] .s-hero, .pairing-a [lang="ar"] .s-title, .pairing-a [lang="ar"] .s-numbers b { font-family: "Noto Naskh Arabic Variable", serif; }
+  .pairing-a [lang="ar"] .s-body, .pairing-a [lang="ar"] .s-numbers span { font-family: "Noto Sans Arabic Variable", sans-serif; }
+
+  .pairing-b [lang="en"] .s-hero, .pairing-b [lang="en"] .s-title, .pairing-b [lang="en"] .s-numbers b { font-family: "Space Grotesk Variable", sans-serif; }
+  .pairing-b [lang="en"] .s-body, .pairing-b [lang="en"] .s-numbers span { font-family: "DM Sans Variable", sans-serif; }
+  .pairing-b [lang="ar"] .specimen, .pairing-b [lang="ar"] { font-family: "Readex Pro Variable", sans-serif; }
+
+  .pairing-c [lang="en"] { font-family: "IBM Plex Sans Variable", sans-serif; }
+  .pairing-c [lang="ar"] { font-family: "IBM Plex Sans Arabic", sans-serif; }
+  .pairing-c .s-hero, .pairing-c .s-numbers b { font-weight: 700; }
+</style>

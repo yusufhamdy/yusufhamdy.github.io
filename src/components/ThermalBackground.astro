@@ -1,0 +1,56 @@
+---
+---
+<div class="thermal" aria-hidden="true">
+  <canvas class="thermal-canvas"></canvas>
+  <div class="grain"></div>
+</div>
+
+<style is:global>
+  .thermal {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: #070707 url("/thermal-fallback.jpg") center / cover no-repeat;
+  }
+  .thermal-canvas { inline-size: 100%; block-size: 100%; display: block; image-rendering: auto; }
+  .grain {
+    position: absolute;
+    inset: -50%;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-size: 220px 220px;
+    animation: grain 0.8s steps(6) infinite;
+  }
+  @keyframes grain {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(-7%, 4%); }
+    40% { transform: translate(5%, -9%); }
+    60% { transform: translate(-3%, 8%); }
+    80% { transform: translate(9%, 2%); }
+    100% { transform: translate(0, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .grain { animation: none; } }
+</style>
+
+<script>
+  import { initThermal } from '../scripts/thermal';
+
+  const root = document.querySelector<HTMLElement>('.thermal')!;
+  const canvas = root.querySelector<HTMLCanvasElement>('.thermal-canvas')!;
+  const grain = root.querySelector<HTMLElement>('.grain')!;
+
+  const noise = document.createElement('canvas');
+  noise.width = noise.height = 220;
+  const ctx = noise.getContext('2d')!;
+  const image = ctx.createImageData(220, 220);
+  for (let i = 0; i < image.data.length; i += 4) {
+    const v = Math.random() * 255;
+    image.data.set([v, v, v, 255], i);
+  }
+  ctx.putImageData(image, 0, 0);
+  grain.style.backgroundImage = `url(${noise.toDataURL('image/png')})`;
+
+  if (!initThermal(canvas)) canvas.remove();
+  else canvas.dataset.ready = 'true';
+</script>
