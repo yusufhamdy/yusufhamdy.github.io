@@ -3,8 +3,8 @@ import '../styles/global.css';
 import { dir, otherLang, pick, t, type Lang } from '../lib/i18n';
 import site from '../../data/site.json';
 
-interface Props { lang: Lang; path?: string; title: string; description?: string; image?: string; standalone?: boolean; }
-const { lang, path = '', title, description, image, standalone = false } = Astro.props;
+interface Props { lang: Lang; path?: string; title: string; description?: string; image?: string; standalone?: boolean; bare?: boolean; }
+const { lang, path = '', title, description, image, standalone = false, bare = false } = Astro.props;
 const origin = Astro.site!.origin;
 const pageUrl = (l: Lang) => `${origin}/${l}/${path ? `${path}/` : ''}`;
 const ogLocale = { ar: 'ar_EG', en: 'en_US' } as const;
@@ -53,7 +53,7 @@ const headerLangs: Lang[] = standalone ? ['ar', 'en'] : [lang];
     <slot name="head" />
   </head>
   <body>
-    {headerLangs.map((l) => (
+    {!bare && headerLangs.map((l) => (
       <div class="lv" data-lang={l} lang={l} dir={dir(l)}>
         <a class="skip-link" href="#main">{t(l).skip}</a>
         <header class="site-header">

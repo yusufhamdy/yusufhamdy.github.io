@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro';
+import ThermalBackground from '../../components/ThermalBackground.astro';
+import LinkIcon from '../../components/LinkIcon.astro';
+import site from '../../../data/site.json';
+import linkData from '../../../data/links.json';
+import { languages, otherLang, pick, t, type Lang } from '../../lib/i18n';
+
+export const getStaticPaths = () => languages.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const name = pick(site.owner, 'name', lang);
+const isExternal = (url: string) => /^https?:/.test(url);
+---
+<Base lang={lang} path="links" bare title={`${name} · ${linkData.eyebrow.split(' · ')[0]}`} description={linkData.eyebrow} image={`/media/og/home-${lang}.jpg`}>
+  <ThermalBackground slot="background" />
+  <a class="switch" href={`/${otherLang(lang)}/links`} hreflang={otherLang(lang)} lang={otherLang(lang)}>{t(lang).switchTo}</a>
+  <div class="column">
+    <header class="id" style="--i:0">
+      <img
+        class="photo"
+        src="/media/links/yusuf-192.webp"
+        srcset="/media/links/yusuf-192.webp 192w, /media/links/yusuf-288.webp 288w"
+        sizes="96px"
+        width="96"
+        height="96"
+        alt={name}
+        fetchpriority="high"
+      />
+      <h1>{name}</h1>
+      <p class="eyebrow" dir="ltr">{linkData.eyebrow}</p>
+    </header>
+    <ul class="rows">
+      {linkData.links.map((link, index) => {
+        const url = pick(link, 'url', lang);
+        const external = isExternal(url);
+        const sub = pick(link, 'sub', lang);
+        return (
+          <li style={`--i:${index + 1}`}>
+            <a
+              class:list={['row', { featured: link.featured }]}
+              href={url}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener' : undefined}
+            >
+              <LinkIcon name={link.icon as any} />
+              <span class="text">
+                <span class="label">{pick(link, 'label', lang)}</span>
+                {sub && <span class="sub">{sub}</span>}
+              </span>
+              <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .switch {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    z-index: 5;
+    padding: 1.1rem var(--gutter);
+    font-size: var(--fs-small);
+    color: #d6cfd0;
+    text-decoration: none;
+  }
+  .switch:hover { color: var(--text); }
+  .column {
+    max-inline-size: 440px;
+    margin-inline: auto;
+    padding-block: 5.5rem 3rem;
+    display: grid;
+    gap: 2rem;
+  }
+  .id { display: grid; justify-items: center; gap: 0.5rem; text-align: center; }
+  .photo { inline-size: 96px; block-size: 96px; border-radius: 50%; object-fit: cover; margin-block-end: 0.5rem; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 700; }
+  .eyebrow { margin: 0; font-size: var(--fs-small); color: var(--text-dim); letter-spacing: 0.02em; }
+  .rows { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .row {
+    --border: 0.22;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-block-size: 56px;
+    padding-inline: 18px;
+    border: 1px solid rgb(236 230 228 / var(--border));
+    border-radius: 10px;
+    background: rgb(7 7 7 / 0.42);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #ece6e4;
+    text-decoration: none;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .row.featured { --border: 0.5; min-block-size: 72px; }
+  .row:hover, .row:focus-visible { --border: 0.7; background: rgb(236 230 228 / 0.06); }
+  .row :global(svg) { flex: none; }
+  .text { flex: 1; display: grid; gap: 2px; min-inline-size: 0; }
+  .label { font-weight: 500; font-size: 1rem; line-height: 1.4; }
+  .sub { font-size: var(--fs-small); color: var(--text-dim); line-height: 1.4; }
+  .arrow { opacity: 0.8; transition: transform 0.25s var(--ease-expo); }
+  :global(html[dir="rtl"]) .arrow { transform: scaleX(-1); }
+  .row:hover .arrow { transform: translate(2px, -2px); }
+  :global(html[dir="rtl"]) .row:hover .arrow { transform: scaleX(-1) translate(2px, -2px); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .id, .rows li { animation: rise 0.7s var(--ease-expo) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
+  @media (prefers-reduced-motion: reduce) {
+    .id, .rows li { animation: none; }
+    .row, .arrow { transition: none; }
+  }
+  @media (min-width: 768px) { .column { padding-block-start: 6rem; } }
+</style>

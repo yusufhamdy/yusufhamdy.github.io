@@ -1,0 +1,16 @@
+---
+const target = `${Astro.site!.origin}/en/links/`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Redirecting…</title>
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content="0; url=/en/links/" />
+  </head>
+  <body>
+    <a href="/en/links/">Go to /en/links</a>
+  </body>
+</html>

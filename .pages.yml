@@ -495,3 +495,33 @@ content:
                     type: string
                   - name: back_en
                     type: string
+  - name: links
+    label: Links page
+    type: file
+    path: data/links.json
+    format: json
+    fields:
+      - name: eyebrow
+        type: string
+      - name: links
+        type: object
+        list: true
+        fields:
+          - name: icon
+            type: select
+            options:
+              values: [book, grid, tiktok, instagram, youtube, facebook, mail]
+          - name: featured
+            type: boolean
+          - name: label_ar
+            type: string
+          - name: label_en
+            type: string
+          - name: sub_ar
+            type: string
+          - name: sub_en
+            type: string
+          - name: url_ar
+            type: string
+          - name: url_en
+            type: string

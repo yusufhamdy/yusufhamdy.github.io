@@ -1,0 +1,57 @@
+{
+  "eyebrow": "Content Creator · Video Editor · Front-End Developer",
+  "links": [
+    {
+      "icon": "book",
+      "featured": true,
+      "label_ar": "غريب القرآن",
+      "label_en": "Ghareeb Al-Quran",
+      "sub_ar": "معاني كلمات جزء عم",
+      "sub_en": "Meanings of Juz Amma words",
+      "url_ar": "https://ghareebalquran.com",
+      "url_en": "https://ghareebalquran.com"
+    },
+    {
+      "icon": "grid",
+      "label_ar": "شغلي",
+      "label_en": "My work",
+      "url_ar": "/ar",
+      "url_en": "/en"
+    },
+    {
+      "icon": "tiktok",
+      "label_ar": "TikTok",
+      "label_en": "TikTok",
+      "url_ar": "https://www.tiktok.com/@yusuf.hamdy",
+      "url_en": "https://www.tiktok.com/@yusuf.hamdy"
+    },
+    {
+      "icon": "instagram",
+      "label_ar": "Instagram",
+      "label_en": "Instagram",
+      "url_ar": "https://instagram.com/yusuf.hamdy",
+      "url_en": "https://instagram.com/yusuf.hamdy"
+    },
+    {
+      "icon": "youtube",
+      "label_ar": "YouTube",
+      "label_en": "YouTube",
+      "url_ar": "https://youtube.com/@yusuf_hamdy",
+      "url_en": "https://youtube.com/@yusuf_hamdy"
+    },
+    {
+      "icon": "facebook",
+      "label_ar": "Facebook",
+      "label_en": "Facebook",
+      "url_ar": "https://www.facebook.com/yusufhamdyyy",
+      "url_en": "https://www.facebook.com/yusufhamdyyy"
+    },
+    {
+      "icon": "mail",
+      "label_ar": "الإيميل",
+      "label_en": "Email",
+      "url_ar": "mailto:yusufhamdy20@gmail.com",
+      "url_en": "mailto:yusufhamdy20@gmail.com"
+    }
+  ]
+}
